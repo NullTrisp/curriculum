@@ -1,0 +1,45 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    id: Build
+    args:
+      - 'build'
+      - '-t'
+      - '$_AR_HOSTNAME/$PROJECT_ID/$_REPOSITORY/$_IMAGE_NAME:$BUILD_ID'
+      - '.'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: Push
+    args:
+      - 'push'
+      - '$_AR_HOSTNAME/$PROJECT_ID/$_REPOSITORY/$_IMAGE_NAME:$BUILD_ID'
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: Deploy
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - '$_SERVICE_NAME'
+      - '--image'
+      - '$_AR_HOSTNAME/$PROJECT_ID/$_REPOSITORY/$_IMAGE_NAME:$BUILD_ID'
+      - '--region'
+      - '$_DEPLOY_REGION'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--port'
+      - '3000'  
+      - '--allow-unauthenticated'
+
+images:
+  - '$_AR_HOSTNAME/$PROJECT_ID/$_REPOSITORY/$_IMAGE_NAME:$BUILD_ID'
+
+substitutions:
+  _AR_HOSTNAME: europe-west1-docker.pkg.dev
+  _REPOSITORY: curriculum
+  _IMAGE_NAME: curriculum
+  _SERVICE_NAME: curriculum
+  _DEPLOY_REGION: europe-west1
+
+options:
+  logging: CLOUD_LOGGING_ONLY
