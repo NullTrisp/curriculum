@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
 import "../globals.css";
 import Navbar from "./_components/Navbar";
-import { Locale } from './dictionaries';
+import { getDictionary, Locale } from './dictionaries';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  weight: ['400', '500', '600'],
   subsets: ["latin"],
 });
 
@@ -18,36 +19,38 @@ export async function generateStaticParams() {
   return [{ lang: 'en' }, { lang: 'es' }];
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  const isSpanish = lang === 'es';
+  const dictionary = await getDictionary(lang as Locale);
 
   return {
-    title: isSpanish
-      ? "Currículum de Nicolás Calvache"
-      : "Nicolás Calvache's Curriculum",
-    description: isSpanish
-      ? "Currículum de Nicolás Calvache"
-      : "Nicolás Calvache's Curriculum",
+    title: dictionary.title,
+    description: dictionary.description,
   };
 }
+
+import Decorations from "./_components/Decorations";
 
 export default async function RootLayout({
   children,
   params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ lang: Locale }>;
+  params: Promise<any>;
 }>) {
   const { lang } = await params;
 
   return (
-    <html lang={lang}>
+    <html lang={lang} className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${ibmPlexMono.variable} antialiased bg-mainframe-bg text-slate-300 min-h-screen selection:bg-primary selection:text-white overflow-x-hidden`}
       >
-        <Navbar params={params} />
-        {children}
+        <div className="fixed inset-0 bg-grid z-0 pointer-events-none"></div>
+        <div className="relative z-10 flex flex-col min-h-screen max-w-7xl mx-auto border-x border-border-color bg-mainframe-bg/95 shadow-2xl">
+          <Navbar params={params as Promise<{ lang: Locale }>} />
+          {children}
+        </div>
+        <Decorations />
       </body>
     </html>
   );

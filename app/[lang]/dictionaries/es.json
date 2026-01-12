@@ -1,7 +1,16 @@
 {
-    "title": "Curriculum",
-    "home": "Inicio",
-    "about": "Sobre mí",
-    "services": "Servicios",
-    "contact": "Contacto"
+    "title": "Curriculum Nicolás Calvache",
+    "description": "Curriculum Nicolás Calvache",
+    "profile": {
+        "position": "Ingeniero de software",
+        "focus": "IA & Cloud Computing",
+        "yearsActive": "06+",
+        "downloadCV": "Descargar_CV"
+    },
+    "navbar": {
+        "profile": "Perfil",
+        "experience": "Experiencia",
+        "projects": "Proyectos",
+        "contact": "Contacto"
+    }
 }
