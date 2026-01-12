@@ -29,14 +29,13 @@ steps:
       - '--allow-unauthenticated'
       - '--port'
       - '3000'  
-      - '--allow-unauthenticated'
 
 images:
   - '$_AR_HOSTNAME/$PROJECT_ID/$_REPOSITORY/$_IMAGE_NAME:$BUILD_ID'
 
 substitutions:
   _AR_HOSTNAME: europe-west1-docker.pkg.dev
-  _REPOSITORY: curriculum-dev
+  _REPOSITORY: curriculum
   _IMAGE_NAME: curriculum-dev
   _SERVICE_NAME: curriculum-dev
   _DEPLOY_REGION: europe-west1
