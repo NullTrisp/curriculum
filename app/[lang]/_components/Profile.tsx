@@ -1,5 +1,6 @@
 import React from 'react';
 import { Dictionary } from '../dictionaries';
+import DownloadPDF from './DownloadPDF';
 
 interface ProfileProps {
     dictionary: Dictionary;
@@ -21,9 +22,7 @@ export default async function Profile({ dictionary }: ProfileProps) {
                         {dictionary.profile.description}
                     </p>
                     <div className="flex gap-4">
-                        <button className="group relative px-6 py-3 bg-primary hover:bg-primary-dark text-white text-sm font-mono font-bold tracking-wider uppercase transition-all retro-shadow active:translate-x-1 active:translate-y-1 active:shadow-none cursor-pointer">
-                            {dictionary.profile.downloadCV}
-                        </button>
+                        <DownloadPDF dictionary={dictionary} />
                     </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4 font-mono text-xs">
