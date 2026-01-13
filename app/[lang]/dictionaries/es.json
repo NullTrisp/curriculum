@@ -9,8 +9,10 @@
         "yearsActiveLabel": "AÑOS ACTIVO",
         "yearsActive": "06+",
         "coreStack": "TECNOLOGÍAS",
-        "coreStackTechs": "TS / REACT / NODE",
-        "description": "Construyendo infraestructuras digitales robustas y interfaces de alto rendimiento. Especializado en arquitectura escalable utilizando Next.js y ecosistemas de TypeScript. Ingeniería de soluciones para problemas empresariales de alto nivel."
+        "coreStackTechs": "TYPESCRIPT-JAVASCRIPT / REACT-NEXT / GOOGLE CLOUD ",
+        "description": "Construyendo infraestructuras digitales robustas y interfaces de alto rendimiento. Especializado en arquitectura escalable utilizando Next.js y ecosistemas de TypeScript. Ingeniería de soluciones para problemas empresariales de alto nivel.",
+        "locationLabel": "Ubicación",
+        "location": "Santander, España"
     },
     "navbar": {
         "profile": "Perfil",
