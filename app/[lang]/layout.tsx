@@ -39,6 +39,7 @@ export default async function RootLayout({
   params: Promise<any>;
 }>) {
   const { lang } = await params;
+  const dictionary = await getDictionary(lang as Locale);
 
   return (
     <html lang={lang} className="scroll-smooth">
@@ -47,7 +48,7 @@ export default async function RootLayout({
       >
         <div className="fixed inset-0 bg-grid z-0 pointer-events-none"></div>
         <div className="relative z-10 flex flex-col min-h-screen max-w-7xl mx-auto border-x border-border-color bg-mainframe-bg/95 shadow-2xl">
-          <Navbar params={params as Promise<{ lang: Locale }>} />
+          <Navbar dictionary={dictionary} />
           {children}
         </div>
         <Decorations />

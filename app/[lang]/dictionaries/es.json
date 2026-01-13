@@ -1,16 +1,51 @@
 {
     "title": "Curriculum Nicolás Calvache",
     "description": "Curriculum Nicolás Calvache",
+    "language": "es",
     "profile": {
         "position": "Ingeniero de software",
         "focus": "IA & Cloud Computing",
+        "downloadCV": "Descargar_CV",
+        "yearsActiveLabel": "AÑOS ACTIVO",
         "yearsActive": "06+",
-        "downloadCV": "Descargar_CV"
+        "coreStack": "TECNOLOGÍAS",
+        "coreStackTechs": "TS / REACT / NODE",
+        "description": "Construyendo infraestructuras digitales robustas y interfaces de alto rendimiento. Especializado en arquitectura escalable utilizando Next.js y ecosistemas de TypeScript. Ingeniería de soluciones para problemas empresariales de alto nivel."
     },
     "navbar": {
         "profile": "Perfil",
         "experience": "Experiencia",
         "projects": "Proyectos",
-        "contact": "Contacto"
+        "contact": "Contacto",
+        "language": "IDIOMA"
+    },
+    "experience": {
+        "title": "Experiencia profesional",
+        "timeline": "Tiempo",
+        "role": "Rol & Organización",
+        "location": "Ubicación",
+        "experiences": [
+            {
+                "title": "Ingeniero de software",
+                "company": "Idrus Soluciones e Innovación",
+                "date": "Agosto de 2023 - Actualidad",
+                "description": "Diseño y desarrollo del producto Rovozia (Atención al cliente, gestión de citas y gestión de llamadas)\n\nPunto de contacto principal con clientes.\nGestión activa de requerimientos y proyectos.\nCreación de informes online de auditoría para la visualización de los resultados del desempeño de los agentes virtuales.",
+                "location": "Santander, España"
+            },
+            {
+                "title": "Becario ingeniero de software",
+                "company": "Idrus Soluciones e Innovación",
+                "date": "Junio de 2022 - Junio de 2023",
+                "description": "Diseño y creación de agentes virtuales telefónicos basados en inteligencia artificial y procesamiento de lenguaje natural.\nIntegración de bases de datos relaciones y no relacionales con distintas plataformas y servicios.",
+                "location": "Santander, España"
+            },
+            {
+                "title": "Becario desarrollador web",
+                "company": "FUNIBER",
+                "date": "Septiembre de 2019 - Mayo de 2022",
+                "description": "Planificación y desarrollo de módulos y plugins académicos.\nDesarrollo y mantenimiento de API y servicios web para la integración con la herramienta educativa Moodle.\nImplementación de interfaces dinámicas e interactivas con HTML, CSS, JavaScript.",
+                "location": "Santander, España"
+            }
+        ]
     }
 }

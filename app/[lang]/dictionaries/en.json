@@ -1,16 +1,51 @@
 {
     "title": "Nicolás Calvache's Curriculum",
     "description": "Nicolás Calvache's Curriculum",
+    "language": "en",
     "profile": {
         "position": "Software Engineer",
         "focus": "AI & Cloud Computing",
+        "downloadCV": "Download_CV",
+        "yearsActiveLabel": "YEARS ACTIVE",
         "yearsActive": "06+",
-        "downloadCV": "Download_CV"
+        "coreStack": "CORE STACK",
+        "coreStackTechs": "TS / REACT / NODE",
+        "description": "Constructing robust digital infrastructures and high-performance interfaces. Specialized in scalable architecture using Next.js and TypeScript ecosystems. Engineering solutions for enterprise-grade problems."
     },
     "navbar": {
         "profile": "Profile",
         "experience": "Experience",
         "projects": "Projects",
-        "contact": "Contact"
+        "contact": "Contact",
+        "language": "LANGUAGE"
+    },
+    "experience": {
+        "title": "Professional History",
+        "timeline": "Timeline",
+        "role": "Role & Organization",
+        "location": "Location",
+        "experiences": [
+            {
+                "title": "Software Engineer",
+                "company": "Idrus Soluciones e Innovación",
+                "date": "August 2023 - Present",
+                "description": "Design and development of the Rovozia product (Customer service, appointment management, and call management).\n\nPunto de contacto principal con clientes.\nGestión activa de requerimientos y proyectos.\nCreación de informes online de auditoría para la visualización de los resultados del desempeño de los agentes virtuales.",
+                "location": "Santander, Spain"
+            },
+            {
+                "title": "Software Engineer Intern",
+                "company": "Idrus Soluciones e Innovación",
+                "date": "June 2022 - June 2023",
+                "description": "Design and creation of virtual phone agents based on artificial intelligence and natural language processing.\nIntegration of relational and non-relational databases with different platforms and services.",
+                "location": "Santander, Spain"
+            },
+            {
+                "title": "Web Developer Intern",
+                "company": "FUNIBER",
+                "date": "September 2019 - May 2022",
+                "description": "Planning and development of academic modules and plugins.\nDevelopment and maintenance of API and web services for integration with the educational tool Moodle.\nImplementation of dynamic and interactive interfaces with HTML, CSS, JavaScript.",
+                "location": "Santander, Spain"
+            }
+        ]
     }
 }

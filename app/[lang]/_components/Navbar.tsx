@@ -1,16 +1,12 @@
 import React from 'react';
-import { Locale } from '../dictionaries';
+import { Dictionary } from '../dictionaries';
 import Link from 'next/link';
-import { getDictionary } from '../dictionaries';
 
-interface PageProps {
-  params: Promise<{ lang: Locale }>;
+interface NavbarProps {
+  dictionary: Dictionary;
 }
 
-export default async function Navbar({ params }: PageProps) {
-  const { lang } = await params;
-  const dictionary = await getDictionary(lang);
-
+export default async function Navbar({ dictionary }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 bg-mainframe-bg border-b border-border-color backdrop-blur-sm">
       <div className="flex items-center justify-between px-6 py-3 border-b border-border-color/50">
@@ -30,8 +26,15 @@ export default async function Navbar({ params }: PageProps) {
           </div>
           <div>ID: USER_8842</div>
           <div>SECURE_CONN</div>
+          <div className="flex items-center gap-2">
+            <span>{dictionary.navbar.language}:</span>
+            <div className="flex items-center gap-1">
+              <Link href="en" className={`hover:text-white transition-colors ${dictionary.language === 'en' ? 'text-white' : 'text-text-muted'}`}>EN</Link>
+              <span className="opacity-20">/</span>
+              <Link href="es" className={`hover:text-white transition-colors ${dictionary.language === 'es' ? 'text-white' : 'text-text-muted'}`}>ES</Link>
+            </div>
+          </div>
         </div>
-        {/* Mobile Menu Button - Optional, keeping simple for now as per design */}
       </div>
       <nav className="flex items-center gap-1 px-4 py-2 bg-panel-bg/50 border-b border-border-color overflow-x-auto">
         <Link href="#profile" className="px-4 py-1.5 text-xs font-mono font-medium text-text-muted hover:text-white hover:bg-white/5 transition-colors uppercase border border-transparent hover:border-border-color rounded-sm">
