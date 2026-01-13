@@ -4,7 +4,6 @@ export default function Projects() {
     return (
         <section className="mb-24" id="projects">
             <div className="flex items-center gap-4 mb-8">
-                <span className="material-symbols-outlined text-primary">deployed_code</span>
                 <h3 className="text-xl font-bold text-white uppercase tracking-wider">Project_Directory</h3>
                 <div className="flex-1 h-px bg-border-color"></div>
             </div>
