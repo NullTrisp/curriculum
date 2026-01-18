@@ -147,7 +147,10 @@
     "contact": {
         "title": "Contact",
         "sender": "Name of contact",
+        "senderExample": "Name or Org",
         "return": "Contact email",
-        "message": "Message"
+        "returnExample": "john.doe@example.com",
+        "message": "Message",
+        "messageExample": "Hello..."
     }
 }

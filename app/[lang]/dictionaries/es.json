@@ -147,7 +147,10 @@
     "contact": {
         "title": "Contacto",
         "sender": "Nombre de contacto",
+        "senderExample": "Nombre u organización",
         "return": "Correo electrónico de contacto",
-        "message": "Mensaje"
+        "returnExample": "jhon.doe@example.com",
+        "message": "Mensaje",
+        "messageExample": "Hola..."
     }
 }
