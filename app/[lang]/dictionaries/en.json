@@ -7,20 +7,40 @@
         "position": "Software Engineer",
         "focus": "AI & Cloud Computing",
         "downloadCV": "Download_CV",
-        "yearsActiveLabel": "YEARS ACTIVE",
+        "yearsActiveLabel": "YEARS ACTIVE:",
         "yearsActive": "06+",
-        "coreStack": "CORE STACK",
+        "coreStack": "CORE STACK:",
         "coreStackTechs": "TYPESCRIPT-JAVASCRIPT / REACT-NEXT / GOOGLE CLOUD ",
         "description": "Constructing robust digital infrastructures and high-performance interfaces. Specialized in scalable architecture using Next.js and TypeScript ecosystems. Engineering solutions for enterprise-grade problems.",
-        "locationLabel": "Location",
-        "location": "Santander, Spain"
+        "locationLabel": "LOCATION:",
+        "location": "SANTANDER, SPAIN",
+        "languagesLabel": "LANGUAGES:",
+        "languages": "ENGLISH (ADVANCED PROFESSIONAL) / SPANISH (NATIVE)"
     },
     "navbar": {
         "profile": "Profile",
         "experience": "Experience",
         "projects": "Projects",
         "contact": "Contact",
-        "language": "LANGUAGE"
+        "language": "LANGUAGE",
+        "items": [
+            {
+                "title": "Profile",
+                "href": "#profile"
+            },
+            {
+                "title": "Experience",
+                "href": "#experience"
+            },
+            {
+                "title": "Education",
+                "href": "#education"
+            },
+            {
+                "title": "Contact",
+                "href": "#contact"
+            }
+        ]
     },
     "experience": {
         "title": "Professional History",
@@ -32,8 +52,15 @@
                 "title": "Software Engineer",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "August 2023 - Present",
-                "description": "Design and development of the Rovozia product (Customer service, appointment management, and call management).\n\nPunto de contacto principal con clientes.\nGestión activa de requerimientos y proyectos.\nCreación de informes online de auditoría para la visualización de los resultados del desempeño de los agentes virtuales.",
+                "description": "Design and development of the Rovozia product (Customer service, appointment management, and call management).\n\nMain contact point with clients.\nActive management of requirements and projects.\nCreation of online audit reports for the visualization of the performance results of virtual agents.",
                 "location": "Santander, Spain"
+            },
+            {
+                "title": "Freelancer",
+                "company": "Lendit SL",
+                "date": "October 2024 - February 2025",
+                "description": "Software Engineer freelancer, responsible for the creation of visual content for mobile and web devices using React Native and TypeScript.",
+                "location": "Remote"
             },
             {
                 "title": "Software Engineer Intern",
@@ -43,11 +70,65 @@
                 "location": "Santander, Spain"
             },
             {
+                "title": "Team Co-Leader Intern",
+                "company": "FUNIBER",
+                "date": "September 2021 - September 2022",
+                "description": "Co-leader of development team for academic modules and plugins.\nDevelopment and maintenance of API and web services for integration with the educational tool Moodle.\nImplementation of dynamic and interactive interfaces with HTML, CSS, JavaScript.",
+                "location": "Santander, Spain"
+            },
+            {
                 "title": "Web Developer Intern",
                 "company": "FUNIBER",
-                "date": "September 2019 - May 2022",
+                "date": "September 2019 - September 2021",
                 "description": "Planning and development of academic modules and plugins.\nDevelopment and maintenance of API and web services for integration with the educational tool Moodle.\nImplementation of dynamic and interactive interfaces with HTML, CSS, JavaScript.",
                 "location": "Santander, Spain"
+            }
+        ]
+    },
+    "education": {
+        "title": "Education",
+        "items": [
+            {
+                "almaMater": "LangChain",
+                "degree": "Introduction to LangGraph",
+                "date": "2025",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Universidad Europea del Atlántico",
+                "degree": "Software Engineering",
+                "date": "2023",
+                "description": "Graduated in Software Engineering with 5 honors.",
+                "location": "Santander, Spain"
+            },
+            {
+                "almaMater": "Google Cloud",
+                "degree": "Google Cloud Computing Foundations: Cloud Computing Fundamentals",
+                "date": "2023",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Coursera",
+                "degree": "Customer Experiences with Contact Center AI - Dialogflow CX",
+                "date": "2022",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Coursera",
+                "degree": "Customer Experiences with Contact Center AI - Dialogflow ES",
+                "date": "2022",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Berchmans School",
+                "degree": "High School Diploma",
+                "date": "2019",
+                "description": "",
+                "location": "Colombia"
             }
         ]
     }

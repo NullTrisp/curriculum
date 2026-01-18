@@ -160,31 +160,21 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
             </View>
 
             <View style={styles.section}>
-                <Text style={styles.sectionTitle}>Projects</Text>
+                <Text style={styles.sectionTitle}>{dictionary.education.title}</Text>
 
-                <View style={styles.projectItem}>
-                    <Text style={styles.projectTitle}>Quantum_Dashboard</Text>
-                    <Text style={styles.projectDesc}>
-                        A real-time analytics engine processing 10k events/sec. Features complex data visualization modules built with D3.js and WebGL.
-                    </Text>
-                    <View style={styles.techStack}>
-                        <Text style={styles.techBadge}>REACT.JS</Text>
-                        <Text style={styles.techBadge}>REDIS</Text>
-                        <Text style={styles.techBadge}>WASM</Text>
+                {dictionary.education.items.map((edu: any, index: number) => (
+                    <View key={index} style={styles.projectItem}>
+                        <Text style={styles.projectTitle}>{edu.almaMater}</Text>
+                        <Text style={styles.projectDesc}>
+                            {edu.description}
+                        </Text>
+                        <View style={styles.techStack}>
+                            <Text style={styles.techBadge}>{edu.degree}</Text>
+                            <Text style={styles.techBadge}>{edu.date}</Text>
+                            <Text style={styles.techBadge}>{edu.location}</Text>
+                        </View>
                     </View>
-                </View>
-
-                <View style={styles.projectItem}>
-                    <Text style={styles.projectTitle}>Vault_Guardian</Text>
-                    <Text style={styles.projectDesc}>
-                        End-to-end encrypted file storage system leveraging IPFS. Implements AES-256 encryption for secure enterprise data transfer.
-                    </Text>
-                    <View style={styles.techStack}>
-                        <Text style={styles.techBadge}>GOLANG</Text>
-                        <Text style={styles.techBadge}>IPFS</Text>
-                        <Text style={styles.techBadge}>RUST</Text>
-                    </View>
-                </View>
+                ))}
             </View>
 
             <View style={styles.section}>

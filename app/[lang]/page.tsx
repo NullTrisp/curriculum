@@ -1,6 +1,6 @@
 import Profile from "./_components/Profile";
 import Experience from "./_components/Experience";
-import Projects from "./_components/Projects";
+import Education from "./_components/Education";
 import Contact from "./_components/Contact";
 import Footer from "./_components/Footer";
 import { getDictionary } from "./dictionaries";
@@ -17,7 +17,7 @@ export default async function Home({ params }: { params: Promise<any> }) {
           <div className="bg-mainframe-bg px-4 text-[10px] font-mono text-border-color tracking-widest">SCROLL_FOR_DATA</div>
         </div>
         <Experience dictionary={dictionary} />
-        <Projects />
+        <Education dictionary={dictionary} />
         <Contact />
       </main>
       <Footer />

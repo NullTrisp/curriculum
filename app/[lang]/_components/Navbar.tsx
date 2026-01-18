@@ -23,10 +23,9 @@ export default async function Navbar({ dictionary }: NavbarProps) {
 
         <div className="hidden md:flex items-center gap-4 lg:gap-8 font-mono text-xs text-text-muted">
           <nav className="flex items-center gap-3 mr-3 pr-3 border-r border-border-color lg:gap-6 lg:mr-6 lg:pr-6">
-            <Link href="#profile" className="hover:text-white transition-colors uppercase hover:underline underline-offset-4 decoration-primary">{dictionary.navbar.profile}</Link>
-            <Link href="#experience" className="hover:text-white transition-colors uppercase hover:underline underline-offset-4 decoration-primary">{dictionary.navbar.experience}</Link>
-            <Link href="#projects" className="hover:text-white transition-colors uppercase hover:underline underline-offset-4 decoration-primary">{dictionary.navbar.projects}</Link>
-            <Link href="#contact" className="hover:text-white transition-colors uppercase hover:underline underline-offset-4 decoration-primary">{dictionary.navbar.contact}</Link>
+            {dictionary.navbar.items.map((item) => (
+              <Link key={item.title} href={item.href} className="hover:text-white transition-colors uppercase hover:underline underline-offset-4 decoration-primary">{item.title}</Link>
+            ))}
           </nav>
 
           <div className="hidden lg:flex items-center gap-2">

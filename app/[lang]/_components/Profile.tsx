@@ -37,7 +37,11 @@ export default async function Profile({ dictionary }: ProfileProps) {
                         <div className="text-text-muted mb-2">{dictionary.profile.locationLabel}</div>
                         <div className="text-white text-lg">{dictionary.profile.location}</div>
                     </div>
-                    <div className="p-4 border border-border-color bg-panel-bg/30 col-span-2">
+                    <div className="p-4 border border-border-color bg-panel-bg/30">
+                        <div className="text-text-muted mb-2">{dictionary.profile.languagesLabel}</div>
+                        <div className="text-white text-lg">{dictionary.profile.languages}</div>
+                    </div>
+                    <div className="p-4 border border-border-color bg-panel-bg/30">
                         <div className="text-text-muted mb-2">{dictionary.profile.coreStack}</div>
                         <div className="text-primary text-lg">{dictionary.profile.coreStackTechs}</div>
                     </div>

@@ -4,7 +4,6 @@ export default function Contact() {
     return (
         <section className="mb-12" id="contact">
             <div className="flex items-center gap-4 mb-8">
-                <span className="material-symbols-outlined text-primary">terminal</span>
                 <h3 className="text-xl font-bold text-white uppercase tracking-wider">Execute_Communication</h3>
                 <div className="flex-1 h-px bg-border-color"></div>
             </div>
