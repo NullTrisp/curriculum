@@ -4,6 +4,7 @@ import Education from "./_components/Education";
 import Contact from "./_components/Contact";
 import Footer from "./_components/Footer";
 import { getDictionary } from "./dictionaries";
+import Skills from "./_components/Skills";
 
 export default async function Home({ params }: { params: Promise<any> }) {
   const { lang } = await params;
@@ -18,7 +19,8 @@ export default async function Home({ params }: { params: Promise<any> }) {
         </div>
         <Experience dictionary={dictionary} />
         <Education dictionary={dictionary} />
-        <Contact />
+        <Skills dictionary={dictionary} />
+        <Contact dictionary={dictionary} />
       </main>
       <Footer />
     </>

@@ -37,6 +37,10 @@
                 "href": "#education"
             },
             {
+                "title": "Skills",
+                "href": "#skills"
+            },
+            {
                 "title": "Contact",
                 "href": "#contact"
             }
@@ -131,5 +135,19 @@
                 "location": "Colombia"
             }
         ]
+    },
+    "skills": {
+        "title": "Skills",
+        "items": [
+            "Typescript/JavaScript",
+            "React/Next",
+            "Google Cloud"
+        ]
+    },
+    "contact": {
+        "title": "Contact",
+        "sender": "Name of contact",
+        "return": "Contact email",
+        "message": "Message"
     }
 }

@@ -71,6 +71,14 @@ export default function MobileMenu({ dictionary }: MobileMenuProps) {
                             {item.title}
                         </Link>
                     ))}
+
+                    <div className="mt-2 pt-2 border-t border-border-color/50 flex items-center justify-between px-4">
+                        <span className="text-xs font-mono text-text-muted uppercase tracking-wider">{dictionary.navbar.language}</span>
+                        <div className="flex items-center gap-3">
+                            <Link href="en" className={`text-xs font-mono font-bold ${dictionary.language === 'en' ? 'text-primary' : 'text-text-muted hover:text-white'}`}>EN</Link>
+                            <Link href="es" className={`text-xs font-mono font-bold ${dictionary.language === 'es' ? 'text-primary' : 'text-text-muted hover:text-white'}`}>ES</Link>
+                        </div>
+                    </div>
                 </nav>
             </div>
         </div>

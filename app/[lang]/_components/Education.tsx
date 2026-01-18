@@ -14,7 +14,7 @@ export default function Education({ dictionary }: EducationProps) {
             </div>
             <div className="grid md:grid-cols-2 gap-6">
                 {dictionary.education.items.map((item, index) => (
-                    <div key={index} className="group border border-border-color bg-panel-bg/20 hover:bg-panel-bg/40 transition-all duration-300">
+                    <div key={index} className="group border border-border-color bg-panel-bg/20">
                         <div className="flex justify-between items-center p-3 border-b border-border-color bg-panel-bg/50">
                             <span className="text-[10px] font-mono text-primary uppercase font-bold">{item.almaMater}</span>
                             <div className="flex gap-1">
@@ -23,7 +23,7 @@ export default function Education({ dictionary }: EducationProps) {
                             </div>
                         </div>
                         <div className="p-6">
-                            <h4 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">{item.degree}</h4>
+                            <h4 className="text-xl font-bold text-white mb-2">{item.degree}</h4>
                             <p className="text-sm text-slate-400 mb-6 leading-relaxed">
                                 {item.description}
                             </p>
