@@ -1,6 +1,7 @@
 import React from 'react';
 import { Dictionary } from '../dictionaries';
 import Link from 'next/link';
+import MobileMenu from './MobileMenu';
 
 interface NavbarProps {
   dictionary: Dictionary;
@@ -19,13 +20,20 @@ export default async function Navbar({ dictionary }: NavbarProps) {
             <span className="text-[10px] font-mono text-text-muted tracking-widest">ENTERPRISE EDITION V2.4</span>
           </div>
         </div>
-        <div className="hidden md:flex items-center gap-8 font-mono text-xs text-text-muted">
-          <div className="flex items-center gap-2">
+
+        <div className="hidden md:flex items-center gap-4 lg:gap-8 font-mono text-xs text-text-muted">
+          <nav className="flex items-center gap-3 mr-3 pr-3 border-r border-border-color lg:gap-6 lg:mr-6 lg:pr-6">
+            <Link href="#profile" className="hover:text-white transition-colors uppercase hover:underline underline-offset-4 decoration-primary">{dictionary.navbar.profile}</Link>
+            <Link href="#experience" className="hover:text-white transition-colors uppercase hover:underline underline-offset-4 decoration-primary">{dictionary.navbar.experience}</Link>
+            <Link href="#projects" className="hover:text-white transition-colors uppercase hover:underline underline-offset-4 decoration-primary">{dictionary.navbar.projects}</Link>
+            <Link href="#contact" className="hover:text-white transition-colors uppercase hover:underline underline-offset-4 decoration-primary">{dictionary.navbar.contact}</Link>
+          </nav>
+
+          <div className="hidden lg:flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
             <span>SYSTEM: ONLINE</span>
           </div>
-          <div>ID: USER_8842</div>
-          <div>SECURE_CONN</div>
+          <div className="hidden xl:block">ID: USER_8842</div>
           <div className="flex items-center gap-2">
             <span>{dictionary.navbar.language}:</span>
             <div className="flex items-center gap-1">
@@ -35,21 +43,9 @@ export default async function Navbar({ dictionary }: NavbarProps) {
             </div>
           </div>
         </div>
+
+        <MobileMenu dictionary={dictionary} />
       </div>
-      <nav className="flex items-center gap-1 px-4 py-2 bg-panel-bg/50 border-b border-border-color overflow-x-auto">
-        <Link href="#profile" className="px-4 py-1.5 text-xs font-mono font-medium text-text-muted hover:text-white hover:bg-white/5 transition-colors uppercase border border-transparent hover:border-border-color rounded-sm">
-          {dictionary.navbar.profile}
-        </Link>
-        <Link href="#experience" className="px-4 py-1.5 text-xs font-mono font-medium text-text-muted hover:text-white hover:bg-white/5 transition-colors uppercase border border-transparent hover:border-border-color rounded-sm">
-          {dictionary.navbar.experience}
-        </Link>
-        <Link href="#projects" className="px-4 py-1.5 text-xs font-mono font-medium text-text-muted hover:text-white hover:bg-white/5 transition-colors uppercase border border-transparent hover:border-border-color rounded-sm">
-          {dictionary.navbar.projects}
-        </Link>
-        <Link href="#contact" className="px-4 py-1.5 text-xs font-mono font-medium text-text-muted hover:text-white hover:bg-white/5 transition-colors uppercase border border-transparent hover:border-border-color rounded-sm">
-          {dictionary.navbar.contact}
-        </Link>
-      </nav>
     </header>
   );
 }

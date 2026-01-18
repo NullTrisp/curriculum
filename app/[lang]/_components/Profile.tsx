@@ -13,7 +13,10 @@ export default async function Profile({ dictionary }: ProfileProps) {
                 <img src="/profile.jpg" alt="Profile" className="h-48 w-48 square-full object-cover border-4 border-[var(--color-border-color)] shadow-lg" />
             </div>
             <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tight mb-6 leading-tight">
-                {dictionary.profile.position}<br />
+                {dictionary.profile.name}
+                <br />
+                {dictionary.profile.position}
+                <br />
                 <span className="text-text-muted">{dictionary.profile.focus}</span>
             </h2>
             <div className="grid md:grid-cols-2 gap-10 items-start">
