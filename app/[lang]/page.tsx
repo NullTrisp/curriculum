@@ -20,9 +20,9 @@ export default async function Home({ params }: { params: Promise<any> }) {
         <Experience dictionary={dictionary} />
         <Education dictionary={dictionary} />
         <Skills dictionary={dictionary} />
-        <Contact dictionary={dictionary} />
+        {/* <Contact dictionary={dictionary} /> */}
       </main>
-      <Footer />
+      <Footer dictionary={dictionary} />
     </>
   );
 }

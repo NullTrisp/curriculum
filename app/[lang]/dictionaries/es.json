@@ -11,11 +11,13 @@
         "yearsActive": "06+",
         "coreStack": "TECNOLOGÍAS:",
         "coreStackTechs": "TYPESCRIPT-JAVASCRIPT / REACT-NEXT / GOOGLE CLOUD ",
-        "description": "Construyendo infraestructuras digitales robustas y interfaces de alto rendimiento. Especializado en arquitectura escalable utilizando Next.js y ecosistemas de TypeScript. Ingeniería de soluciones para problemas empresariales de alto nivel.",
+        "description": "Entusiasta de la tecnología y la innovación, con experiencia en el desarrollo de soluciones innovadoras y escalables. Mi enfoque se centra en la creación de interfaces de usuario modernas y la implementación de soluciones tecnológicas que mejoren la experiencia del usuario y la eficiencia operativa de los procesos empresariales.",
         "locationLabel": "UBICACIÓN:",
         "location": "SANTANDER, ESPAÑA",
         "languagesLabel": "IDIOMAS:",
-        "languages": "ESPAÑOL (NATIVO) / INGLES (AVANZADO PROFESIONAL)"
+        "languages": "ESPAÑOL (NATIVO) / INGLES (AVANZADO PROFESIONAL)",
+        "informationLabel": "INFORMACIÓN",
+        "contactLabel": "CONTACTO"
     },
     "navbar": {
         "profile": "Perfil",
@@ -39,10 +41,6 @@
             {
                 "title": "Habilidades",
                 "href": "#skills"
-            },
-            {
-                "title": "Contacto",
-                "href": "#contact"
             }
         ]
     },
@@ -56,35 +54,35 @@
                 "title": "Ingeniero de software",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "Agosto de 2023 - Actualidad",
-                "description": "Diseño y desarrollo del producto Rovozia (Atención al cliente, gestión de citas y gestión de llamadas)\n\nPunto de contacto principal con clientes.\nGestión activa de requerimientos y proyectos.\nCreación de informes online de auditoría para la visualización de los resultados del desempeño de los agentes virtuales.",
+                "description": "Actualmente ayudo en el diseño y desarrollo end-to-end de módulos para el producto de atención automatizada telefónica Rovozia, integrando LLMs multimodales sobre infraestructura Node.js y Google Cloud para potenciar las capacidades de los agentes virtuales.<br/>Con el diseño e implemtación de pipelines de datos utilizando BigQuery y Firebase, facilito la creación de informes de auditoría y dashboards de rendimiento en tiempo real.<br/>Actúo como punto de contacto técnico principal con los clientes, gestionando la toma de requerimientos y asegurando la alineación del producto con las necesidades del negocio.",
                 "location": "Santander, España"
             },
             {
                 "title": "Freelancer",
                 "company": "Lendit SL",
                 "date": "Octubre de 2024 - Febrero de 2025",
-                "description": "Ingeniero de software freelancer, encargado de la creación visual para dispositivos móviles y web utilizando React Native y TypeScript.",
+                "description": "Desarrollé un PVI a modo de prueba de concepto para la aplicación móvil utilizando React Native y TypeScript, implementando una gestión de estado robusta y escalable con Redux.<br/>Diseñé la arquitectura cloud en Google Cloud Platform (GCP), optimizando la infraestructura para reducir costes operativos iniciales sin comprometer la escalabilidad de la startup.",
                 "location": "Remoto"
             },
             {
                 "title": "Becario ingeniero de software",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "Junio de 2022 - Junio de 2023",
-                "description": "Diseño y creación de agentes virtuales telefónicos basados en inteligencia artificial y procesamiento de lenguaje natural.\nIntegración de bases de datos relaciones y no relacionales con distintas plataformas y servicios.",
+                "description": "Diseñé flujos conversacionales complejos para agentes virtuales telefónicos utilizando Dialogflow y técnicas de NLP, mejorando la automatización en la atención al cliente.<br/>Colaboré en la integración de estos agentes con sistemas de telefonía, asegurando una experiencia de usuario fluida y natural.",
                 "location": "Santander, España"
             },
             {
                 "title": "Becario co-lider de equipo",
                 "company": "FUNIBER",
                 "date": "Septiembre de 2021 - Mayo de 2022",
-                "description": "Co-lideración de equipo de desarrollo de módulos y plugins académicos.\nDesarrollo y mantenimiento de API y servicios web para la integración con la herramienta educativa Moodle.\nImplementación de interfaces dinámicas e interactivas con HTML, CSS, JavaScript.",
+                "description": "Co-lideré un equipo ágil de 6 desarrolladores, coordinando la asignación de tareas y supervisando la calidad del código.<br/>Desarrollé plugins y módulos académicos para el ecosistema LMS, utilizando PHP, Mustache y JavaScript.<br/>Actué como enlace entre el equipo técnico y los departamentos académicos para definir y priorizar nuevas funcionalidades.",
                 "location": "Santander, España"
             },
             {
                 "title": "Becario desarrollador web",
                 "company": "FUNIBER",
                 "date": "Septiembre de 2019 - Septiembre de 2021",
-                "description": "Desarrollo y mantenimiento de API y servicios web para la integración con la herramienta educativa Moodle.\nImplementación de interfaces dinámicas e interactivas con HTML, CSS, JavaScript.",
+                "description": "Desarrollé y mantuve APIs RESTful para la integración con la plataforma Moodle, asegurando la conectividad de los servicios educativos.<br/>Implementé interfaces web dinámicas con HTML5, CSS y JavaScript, optimizando la usabilidad de las herramientas internas de la fundación.<br/>Tuve la oportunidad de participar en 2 proyectos europeos.",
                 "location": "Santander, España"
             }
         ]
@@ -128,6 +126,13 @@
                 "location": ""
             },
             {
+                "almaMater": "International English Language Testing System",
+                "degree": "IELTS",
+                "date": "2019",
+                "description": "Certificado de inglés con un nivel de C1",
+                "location": "Colombia"
+            },
+            {
                 "almaMater": "Colegio Berchmans",
                 "degree": "Bachillerato",
                 "date": "2019",
@@ -141,7 +146,23 @@
         "items": [
             "Typescript/JavaScript",
             "React/Next",
-            "Google Cloud"
+            "React Native",
+            "Google Cloud",
+            "Firebase",
+            "BigQuery",
+            "Looker Studio",
+            "Firestore",
+            "Dialogflow",
+            "React Native",
+            "Git",
+            "Cloud Infrastructure",
+            "LLM",
+            "LLM multimodal",
+            "Dialogflow CX",
+            "Dialogflow ES",
+            "Customer service automation",
+            "Mongo DB",
+            "Moodle"
         ]
     },
     "contact": {
@@ -152,5 +173,9 @@
         "returnExample": "jhon.doe@example.com",
         "message": "Mensaje",
         "messageExample": "Hola..."
+    },
+    "data": {
+        "linkedin": "https://linkedin.com/in/nicolás-calvache",
+        "github": "https://github.com/NullTrisp"
     }
 }

@@ -13,7 +13,7 @@ export default function Skills({ dictionary }: SkillsProps) {
                 <div className="flex-1 h-px bg-border-color"></div>
             </div>
             <div className="grid gap-6">
-                <div className="group border border-border-color bg-panel-bg/20 hover:bg-panel-bg/40 transition-all duration-300">
+                <div className="group border border-border-color bg-panel-bg/20">
                     <div className="flex justify-between items-center p-3 border-b border-border-color bg-panel-bg/50">
                         <div className="flex gap-1">
                             <div className="w-2 h-2 rounded-full bg-border-color"></div>

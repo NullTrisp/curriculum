@@ -25,7 +25,7 @@ export default function Experience({ dictionary }: ExperienceProps) {
                             <h4 className="text-lg font-bold text-white mb-1">{experience.title}</h4>
                             <div className="text-sm font-mono text-text-muted mb-3">{experience.company}</div>
                             <p className="text-sm text-slate-400 leading-relaxed max-w-2xl">
-                                {experience.description}
+                                <span dangerouslySetInnerHTML={{ __html: experience.description }}></span>
                             </p>
                         </div>
                         <div className="hidden md:block text-right font-mono text-xs text-text-muted pt-1">{experience.location}</div>

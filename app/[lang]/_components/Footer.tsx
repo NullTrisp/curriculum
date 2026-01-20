@@ -1,6 +1,7 @@
 import React from 'react';
+import { Dictionary } from '../dictionaries';
 
-export default function Footer() {
+export default function Footer({ dictionary }: { dictionary: Dictionary }) {
     return (
         <footer className="border-t border-border-color bg-panel-bg/50 py-6 px-6 md:px-12 text-xs font-mono text-text-muted">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
@@ -9,8 +10,8 @@ export default function Footer() {
                     <span>© 2026 SYSTEM_ARCHITECT. ALL RIGHTS RESERVED.</span>
                 </div>
                 <div className="flex gap-6">
-                    <a className="hover:text-primary transition-colors uppercase" href="https://github.com/NullTrisp">[ Github ]</a>
-                    <a className="hover:text-primary transition-colors uppercase" href="https://linkedin.com/in/nicolás-calvache">[ LinkedIn ]</a>
+                    <a className="hover:text-primary transition-colors uppercase" href={dictionary.data.github}>[ Github ]</a>
+                    <a className="hover:text-primary transition-colors uppercase" href={dictionary.data.linkedin}>[ LinkedIn ]</a>
                 </div>
                 <div>
                     SYS_BUILD: 4A7F92 // STABLE

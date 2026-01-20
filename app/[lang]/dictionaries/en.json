@@ -11,11 +11,13 @@
         "yearsActive": "06+",
         "coreStack": "CORE STACK:",
         "coreStackTechs": "TYPESCRIPT-JAVASCRIPT / REACT-NEXT / GOOGLE CLOUD ",
-        "description": "Constructing robust digital infrastructures and high-performance interfaces. Specialized in scalable architecture using Next.js and TypeScript ecosystems. Engineering solutions for enterprise-grade problems.",
+        "description": "Enthusiast of technology and innovation, with experience in the development of innovative and scalable solutions. My focus is on creating modern user interfaces and implementing technological solutions that improve user experience and operational efficiency of business processes.",
         "locationLabel": "LOCATION:",
         "location": "SANTANDER, SPAIN",
         "languagesLabel": "LANGUAGES:",
-        "languages": "ENGLISH (ADVANCED PROFESSIONAL) / SPANISH (NATIVE)"
+        "languages": "ENGLISH (ADVANCED PROFESSIONAL) / SPANISH (NATIVE)",
+        "informationLabel": "INFORMATION",
+        "contactLabel": "CONTACT"
     },
     "navbar": {
         "profile": "Profile",
@@ -56,35 +58,35 @@
                 "title": "Software Engineer",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "August 2023 - Present",
-                "description": "Design and development of the Rovozia product (Customer service, appointment management, and call management).\n\nMain contact point with clients.\nActive management of requirements and projects.\nCreation of online audit reports for the visualization of the performance results of virtual agents.",
+                "description": "Currently, I help design and develop end-to-end modules for the Rovozia product (Customer service, appointment management, and call management).<br/>With the design and implementation of data pipelines using BigQuery and Firebase, I facilitate the creation of audit reports and real-time performance dashboards.<br/>I act as the main technical contact point with clients, managing requirements and ensuring alignment with business needs.",
                 "location": "Santander, Spain"
             },
             {
                 "title": "Freelancer",
                 "company": "Lendit SL",
                 "date": "October 2024 - February 2025",
-                "description": "Software Engineer freelancer, responsible for the creation of visual content for mobile and web devices using React Native and TypeScript.",
+                "description": "Developed a PVI as a proof of concept for the mobile application using React Native and TypeScript, implementing a robust and scalable state management with Redux.<br/>Designed the cloud architecture in Google Cloud Platform (GCP), optimizing the infrastructure to reduce initial operational costs without compromising the scalability of the startup.",
                 "location": "Remote"
             },
             {
                 "title": "Software Engineer Intern",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "June 2022 - June 2023",
-                "description": "Design and creation of virtual phone agents based on artificial intelligence and natural language processing.\nIntegration of relational and non-relational databases with different platforms and services.",
+                "description": "Designed complex conversational flows for virtual phone agents using Dialogflow and NLP techniques, improving automation in customer service.<br/>Collaborated in the integration of these agents with telephony systems, ensuring a smooth and natural user experience.",
                 "location": "Santander, Spain"
             },
             {
-                "title": "Team Co-Leader Intern",
+                "title": "Co-lead Developer",
                 "company": "FUNIBER",
-                "date": "September 2021 - September 2022",
-                "description": "Co-leader of development team for academic modules and plugins.\nDevelopment and maintenance of API and web services for integration with the educational tool Moodle.\nImplementation of dynamic and interactive interfaces with HTML, CSS, JavaScript.",
+                "date": "September 2021 - May 2022",
+                "description": "Co-led an agile team of 6 developers, coordinating task assignments and supervising code quality.<br/>Developed academic plugins and modules for the LMS ecosystem, using PHP, Mustache, and JavaScript.<br/>Acted as a bridge between the technical team and academic departments to define and prioritize new features.",
                 "location": "Santander, Spain"
             },
             {
                 "title": "Web Developer Intern",
                 "company": "FUNIBER",
                 "date": "September 2019 - September 2021",
-                "description": "Planning and development of academic modules and plugins.\nDevelopment and maintenance of API and web services for integration with the educational tool Moodle.\nImplementation of dynamic and interactive interfaces with HTML, CSS, JavaScript.",
+                "description": "Developed and maintained RESTful APIs for integration with the Moodle platform, ensuring connectivity of educational services.<br/>Implemented dynamic web interfaces with HTML5, CSS, and JavaScript, optimizing the usability of internal tools of the foundation.<br/>Participated in 2 European projects.",
                 "location": "Santander, Spain"
             }
         ]
@@ -128,8 +130,15 @@
                 "location": ""
             },
             {
-                "almaMater": "Berchmans School",
-                "degree": "High School Diploma",
+                "almaMater": "International English Language Testing System",
+                "degree": "IELTS",
+                "date": "2019",
+                "description": "Certified in English with a C1 level",
+                "location": "Colombia"
+            },
+            {
+                "almaMater": "Colegio Berchmans",
+                "degree": "Bachillerato",
                 "date": "2019",
                 "description": "",
                 "location": "Colombia"
@@ -141,7 +150,23 @@
         "items": [
             "Typescript/JavaScript",
             "React/Next",
-            "Google Cloud"
+            "React Native",
+            "Google Cloud",
+            "Firebase",
+            "BigQuery",
+            "Looker Studio",
+            "Firestore",
+            "Dialogflow",
+            "React Native",
+            "Git",
+            "Cloud Infrastructure",
+            "LLM",
+            "LLM multimodal",
+            "Dialogflow CX",
+            "Dialogflow ES",
+            "Customer service automation",
+            "Mongo DB",
+            "Moodle"
         ]
     },
     "contact": {
@@ -152,5 +177,9 @@
         "returnExample": "john.doe@example.com",
         "message": "Message",
         "messageExample": "Hello..."
+    },
+    "data": {
+        "linkedin": "https://linkedin.com/in/nicolás-calvache",
+        "github": "https://github.com/NullTrisp"
     }
 }
