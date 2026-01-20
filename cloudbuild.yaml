@@ -36,8 +36,8 @@ images:
 substitutions:
   _AR_HOSTNAME: europe-west1-docker.pkg.dev
   _REPOSITORY: curriculum
-  _IMAGE_NAME: curriculum-dev
-  _SERVICE_NAME: curriculum-dev
+  _IMAGE_NAME: curriculum
+  _SERVICE_NAME: curriculum
   _DEPLOY_REGION: europe-west1
 
 options:
