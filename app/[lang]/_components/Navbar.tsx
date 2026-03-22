@@ -16,7 +16,7 @@ export default async function Navbar({ dictionary }: NavbarProps) {
             N
           </div>
           <div className="flex flex-col">
-            <h1 className="text-white font-bold tracking-tight text-sm uppercase">Dev_Portfolio_Sys</h1>
+            <div className="text-white font-bold tracking-tight text-sm uppercase">Dev_Portfolio_Sys</div>
             <span className="text-[10px] font-mono text-text-muted tracking-widest">ENTERPRISE EDITION V2.4</span>
           </div>
         </div>
@@ -36,9 +36,9 @@ export default async function Navbar({ dictionary }: NavbarProps) {
           <div className="flex items-center gap-2">
             <span>{dictionary.navbar.language}:</span>
             <div className="flex items-center gap-1">
-              <Link href="en" className={`hover:text-white transition-colors ${dictionary.language === 'en' ? 'text-white' : 'text-text-muted'}`}>EN</Link>
+              <Link href="/en" className={`hover:text-white transition-colors ${dictionary.language === 'en' ? 'text-white' : 'text-text-muted'}`}>EN</Link>
               <span className="opacity-20">/</span>
-              <Link href="es" className={`hover:text-white transition-colors ${dictionary.language === 'es' ? 'text-white' : 'text-text-muted'}`}>ES</Link>
+              <Link href="/es" className={`hover:text-white transition-colors ${dictionary.language === 'es' ? 'text-white' : 'text-text-muted'}`}>ES</Link>
             </div>
           </div>
         </div>

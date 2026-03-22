@@ -10,8 +10,8 @@ export default function Footer({ dictionary }: { dictionary: Dictionary }) {
                     <span>© 2026 SYSTEM_ARCHITECT. ALL RIGHTS RESERVED.</span>
                 </div>
                 <div className="flex gap-6">
-                    <a className="hover:text-primary transition-colors uppercase" href={dictionary.data.github}>[ Github ]</a>
-                    <a className="hover:text-primary transition-colors uppercase" href={dictionary.data.linkedin}>[ LinkedIn ]</a>
+                    <a className="hover:text-primary transition-colors uppercase" href={dictionary.data.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">[ Github ]</a>
+                    <a className="hover:text-primary transition-colors uppercase" href={dictionary.data.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">[ LinkedIn ]</a>
                 </div>
                 <div>
                     SYS_BUILD: 4A7F92 // STABLE
