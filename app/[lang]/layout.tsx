@@ -22,10 +22,42 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const dictionary = await getDictionary(lang as Locale);
+  const baseUrl = 'https://cv.nicocalji.dpdns.org';
 
   return {
     title: dictionary.title,
     description: dictionary.description,
+    keywords: ['Nicolás', 'Developer', 'Portfolio', 'Curriculum', 'Software Engineer', 'Full Stack'],
+    authors: [{ name: 'Nicolás' }],
+    alternates: {
+      canonical: `${baseUrl}/${lang}`,
+      languages: {
+        'en': `${baseUrl}/en`,
+        'es': `${baseUrl}/es`,
+      },
+    },
+    openGraph: {
+      title: dictionary.title,
+      description: dictionary.description,
+      url: `${baseUrl}/${lang}`,
+      siteName: dictionary.title,
+      locale: lang,
+      type: 'website',
+      images: [
+        {
+          url: `${baseUrl}/profile.jpg`,
+          width: 800,
+          height: 600,
+          alt: `${dictionary.title} Profile`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: dictionary.title,
+      description: dictionary.description,
+      images: [`${baseUrl}/profile.jpg`],
+    },
   };
 }
 
