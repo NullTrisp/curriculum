@@ -61,7 +61,7 @@
                 "title": "Freelancer",
                 "company": "Lendit SL",
                 "date": "October 2024 - February 2025",
-                "description": "Developed a PVI as a proof of concept for the mobile application using React Native and TypeScript, implementing a robust and scalable state management with Redux.<br/>Designed the cloud architecture in Google Cloud Platform (GCP), optimizing the infrastructure to reduce initial operational costs without compromising the scalability of the startup.",
+                "description": "Developed a MVP as a proof of concept for the mobile application using React Native and TypeScript, implementing a robust and scalable state management with Redux.<br/>Designed the cloud architecture in Google Cloud Platform (GCP), optimizing the infrastructure to reduce initial operational costs without compromising the scalability of the startup.",
                 "location": "Remote"
             },
             {

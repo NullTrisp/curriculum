@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { Dictionary } from '../dictionaries';
 import DownloadPDF from './DownloadPDF';
 
@@ -10,7 +11,7 @@ export default async function Profile({ dictionary }: ProfileProps) {
     return (
         <section className="mb-20 pt-8" id="profile">
             <div>
-                <img src="/profile.jpg" alt="Profile" className="h-48 w-48 square-full object-cover border-4 border-[var(--color-border-color)] shadow-lg" />
+                <Image src="/profile.jpg" alt="Profile" width={192} height={192} priority className="h-48 w-48 square-full object-cover border-4 border-[var(--color-border-color)] shadow-lg" />
             </div>
             <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tight mb-6 leading-tight">
                 {dictionary.profile.name}
