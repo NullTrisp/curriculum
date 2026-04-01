@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://cv.nicocalji.dpdns.org';
+  const baseUrl = 'https://nicolas-calvache.com';
   return [
     {
       url: `${baseUrl}/en`,
