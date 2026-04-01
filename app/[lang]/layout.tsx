@@ -22,7 +22,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const dictionary = await getDictionary(lang as Locale);
-  const baseUrl = 'https://cv.nicocalji.dpdns.org';
+  const baseUrl = 'https://nicolas-calvache.com';
 
   return {
     title: dictionary.title,

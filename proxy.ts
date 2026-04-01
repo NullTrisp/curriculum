@@ -20,7 +20,7 @@ export async function proxy(request: NextRequest) {
     const locale = isSpanish ? "es" : "en";
     request.nextUrl.pathname = `/${locale}${pathname}`;
 
-    return NextResponse.redirect(request.nextUrl);
+    return NextResponse.rewrite(request.nextUrl);
 }
 
 export const config = {
