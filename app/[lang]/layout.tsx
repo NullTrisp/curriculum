@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       languages: {
         'en': `${baseUrl}/en`,
         'es': `${baseUrl}/es`,
+        'x-default': `${baseUrl}/en`,
       },
     },
     openGraph: {

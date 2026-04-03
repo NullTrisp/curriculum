@@ -9,7 +9,7 @@ export default function Education({ dictionary }: EducationProps) {
     return (
         <section className="mb-24" id="education">
             <div className="flex items-center gap-4 mb-8">
-                <h3 className="text-xl font-bold text-white uppercase tracking-wider">{dictionary.education.title}</h3>
+                <h2 className="text-xl font-bold text-white uppercase tracking-wider">{dictionary.education.title}</h2>
                 <div className="flex-1 h-px bg-border-color"></div>
             </div>
             <div className="grid md:grid-cols-2 gap-6">
@@ -23,7 +23,7 @@ export default function Education({ dictionary }: EducationProps) {
                             </div>
                         </div>
                         <div className="p-6">
-                            <h4 className="text-xl font-bold text-white mb-2">{item.degree}</h4>
+                            <h3 className="text-xl font-bold text-white mb-2">{item.degree}</h3>
                             <p className="text-sm text-slate-400 mb-6 leading-relaxed">
                                 {item.description}
                             </p>
