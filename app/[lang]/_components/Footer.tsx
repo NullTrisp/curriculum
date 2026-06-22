@@ -12,6 +12,7 @@ export default function Footer({ dictionary }: { dictionary: Dictionary }) {
                 <div className="flex gap-6">
                     <a className="hover:text-primary transition-colors uppercase" href={dictionary.data.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">[ Github ]</a>
                     <a className="hover:text-primary transition-colors uppercase" href={dictionary.data.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">[ LinkedIn ]</a>
+                    <a className="hover:text-primary transition-colors uppercase" href={`mailto:${dictionary.data.email}`} aria-label="Email">[ Email ]</a>
                 </div>
                 <div>
                     SYS_BUILD: 4A7F92 // STABLE
