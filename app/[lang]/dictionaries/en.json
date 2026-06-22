@@ -4,7 +4,7 @@
     "language": "en",
     "profile": {
         "name": "Nicolás Calvache",
-        "position": "Senior Software Engineer | Cloud Architecture & Backend Integrations",
+        "position": "Senior Full Stack Software Engineer | Cloud Architecture & Backend Integrations",
         "focus": "Digital Engineering & AI-First Solutions",
         "downloadCV": "Download_CV",
         "yearsActiveLabel": "YEARS ACTIVE:",
@@ -90,6 +90,20 @@
     "education": {
         "title": "Education",
         "items": [
+            {
+                "almaMater": "Google Cloud Skills Boost",
+                "degree": "Engineer AI Agents with Agent Development Kit (ADK)",
+                "date": "2026",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Project Management Institute",
+                "degree": "Fundamentals of Predictive Project Management",
+                "date": "2026",
+                "description": "",
+                "location": ""
+            },
             {
                 "almaMater": "LangChain",
                 "degree": "Introduction to LangGraph",
