@@ -1,21 +1,21 @@
 {
-    "title": "Nicolás Calvache - Software Engineer en España | Full Stack, React & Google Cloud",
-    "description": "Descubre el portafolio de Nicolás Calvache, Desarrollador Full Stack Freelance y Software Engineer especializado en IA, Cloud Computing y soluciones web escalables con React.",
+    "title": "Nicolás Calvache - Software Engineer | Ingeniería Digital, IA y Google Cloud",
+    "description": "Explora el portafolio de Nicolás Calvache, Full Stack Software Engineer especializado en soluciones impulsadas por IA, Cloud Computing y arquitecturas web escalables a nivel empresarial.",
     "language": "es",
     "profile": {
         "name": "Nicolás Calvache",
-        "position": "Full Stack Software Engineer",
-        "focus": "IA & Cloud Computing",
+        "position": "Senior Full Stack Software Engineer | Arquitectura Cloud e Integraciones Backend",
+        "focus": "Ingeniería Digital y Soluciones AI-First",
         "downloadCV": "Descargar_CV",
         "yearsActiveLabel": "AÑOS ACTIVO:",
         "yearsActive": "06+",
-        "coreStack": "TECNOLOGÍAS:",
-        "coreStackTechs": "TYPESCRIPT-JAVASCRIPT / REACT-NEXT / GOOGLE CLOUD ",
-        "description": "Entusiasta de la tecnología y la innovación, con experiencia en el desarrollo de soluciones innovadoras y escalables. Mi enfoque se centra en la creación de interfaces de usuario modernas y la implementación de soluciones tecnológicas que mejoren la experiencia del usuario y la eficiencia operativa de los procesos empresariales. Ofreciendo soluciones de software a nivel global y servicios de consultoría tecnológica y desarrollo freelance desde Santander, España.",
+        "coreStack": "TECNOLOGÍAS PRINCIPALES:",
+        "coreStackTechs": "TYPESCRIPT / REACT-NEXT / GOOGLE CLOUD / GEN-AI",
+        "description": "Software Engineer especializado en Ingeniería Digital, Arquitectura Cloud y soluciones impulsadas por IA. Experiencia demostrada en el diseño de infraestructuras en la nube escalables (GCP), modernización de aplicaciones e implementación de LLMs e IA conversacional para mejorar la eficiencia operativa. Apasionado por conectar la innovación técnica con las necesidades del negocio para acelerar la transformación digital y ofrecer productos robustos a nivel empresarial.",
         "locationLabel": "UBICACIÓN:",
         "location": "SANTANDER, CANTABRIA, ESPAÑA",
         "languagesLabel": "IDIOMAS:",
-        "languages": "ESPAÑOL (NATIVO) / INGLES (AVANZADO PROFESIONAL)",
+        "languages": "INGLÉS (AVANZADO PROFESIONAL) / ESPAÑOL (NATIVO)",
         "informationLabel": "INFORMACIÓN",
         "contactLabel": "CONTACTO"
     },
@@ -45,44 +45,44 @@
         ]
     },
     "experience": {
-        "title": "Experiencia profesional",
-        "timeline": "Tiempo",
-        "role": "Rol & Organización",
+        "title": "Historial Profesional",
+        "timeline": "Cronología",
+        "role": "Rol y Organización",
         "location": "Ubicación",
         "experiences": [
             {
-                "title": "Ingeniero de software",
+                "title": "Software Engineer | Cloud & Tech Lead",
                 "company": "Idrus Soluciones e Innovación",
-                "date": "Agosto de 2023 - Actualidad",
-                "description": "Actualmente ayudo en el diseño y desarrollo end-to-end de módulos para el producto de atención automatizada telefónica Rovozia, integrando LLMs multimodales sobre infraestructura Node.js y Google Cloud para potenciar las capacidades de los agentes virtuales.<br/>Con el diseño e implemtación de pipelines de datos utilizando BigQuery y Firebase, facilito la creación de informes de auditoría y dashboards de rendimiento en tiempo real.<br/>Actúo como punto de contacto técnico principal con los clientes, gestionando la toma de requerimientos y asegurando la alineación del producto con las necesidades del negocio.",
+                "date": "Agosto de 2023 - Presente",
+                "description": "Diseño y despliegue de soluciones cloud de alta disponibilidad (GCP) para una cartera de clientes estratégicos.<br/>Desarrollo de APIs RESTful robustas para conectar plataformas en la nube con infraestructuras on-premise, automatizando la sincronización de datos.<br/>Diseño de sistemas de observabilidad completos utilizando Grafana para monitorizar métricas en tiempo real, asegurando una fiabilidad 24/7 para más de 200 agentes virtuales simultáneos.<br/>Líder Técnico para el Servicio de Salud del Principado de Asturias (SESPA), definiendo hojas de ruta arquitectónicas y dirigiendo la ejecución del equipo.<br/>Construcción de pipelines de datos en tiempo real usando BigQuery y Firebase para rastrear el rendimiento del sistema y garantizar la auditabilidad del SLA al 100%.",
                 "location": "Santander, España"
             },
             {
-                "title": "Freelancer",
+                "title": "Freelance Cloud & Software Engineer",
                 "company": "Lendit SL",
                 "date": "Octubre de 2024 - Febrero de 2025",
-                "description": "Desarrollé un MVP a modo de prueba de concepto para la aplicación móvil utilizando React Native y TypeScript, implementando una gestión de estado robusta y escalable con Redux.<br/>Diseñé la arquitectura cloud en Google Cloud Platform (GCP), optimizando la infraestructura para reducir costes operativos iniciales sin comprometer la escalabilidad de la startup.",
+                "description": "Diseño de una arquitectura en Google Cloud Platform (GCP) optimizada en costes y altamente escalable, preparando la infraestructura backend de la startup para el futuro.<br/>Desarrollo de un MVP de aplicación móvil escalable utilizando React Native, TypeScript y Redux para una gestión eficiente del estado.",
                 "location": "Remoto"
             },
             {
-                "title": "Becario ingeniero de software",
+                "title": "Software Engineer - AI & Conversational Intern",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "Junio de 2022 - Junio de 2023",
-                "description": "Diseñé flujos conversacionales complejos para agentes virtuales telefónicos utilizando Dialogflow y técnicas de NLP, mejorando la automatización en la atención al cliente.<br/>Colaboré en la integración de estos agentes con sistemas de telefonía, asegurando una experiencia de usuario fluida y natural.",
+                "description": "Desarrollo de agentes conversacionales impulsados por IA utilizando Dialogflow y NLP, impulsando la automatización en el servicio al cliente empresarial.<br/>Integración de microservicios de IA modernos con sistemas de telefonía heredados para asegurar una transformación digital fluida.",
                 "location": "Santander, España"
             },
             {
-                "title": "Becario co-lider de equipo",
+                "title": "Co-lead Developer",
                 "company": "FUNIBER",
                 "date": "Septiembre de 2021 - Mayo de 2022",
-                "description": "Co-lideré un equipo ágil de 6 desarrolladores, coordinando la asignación de tareas y supervisando la calidad del código.<br/>Desarrollé plugins y módulos académicos para el ecosistema LMS, utilizando PHP, Mustache y JavaScript.<br/>Actué como enlace entre el equipo técnico y los departamentos académicos para definir y priorizar nuevas funcionalidades.",
+                "description": "Co-liderazgo de un equipo de desarrollo ágil de 6 ingenieros, gestionando la priorización de sprints, la orquestación de tareas y las revisiones de código.<br/>Modernización y optimización de módulos web académicos para un ecosistema LMS a gran escala utilizando PHP, Mustache y JavaScript.<br/>Conexión entre ingeniería y stakeholders del negocio para traducir requisitos en entregables técnicos.",
                 "location": "Santander, España"
             },
             {
-                "title": "Becario desarrollador web",
+                "title": "Web Developer Intern",
                 "company": "FUNIBER",
                 "date": "Septiembre de 2019 - Septiembre de 2021",
-                "description": "Desarrollé y mantuve APIs RESTful para la integración con la plataforma Moodle, asegurando la conectividad de los servicios educativos.<br/>Implementé interfaces web dinámicas con HTML5, CSS y JavaScript, optimizando la usabilidad de las herramientas internas de la fundación.<br/>Tuve la oportunidad de participar en 2 proyectos europeos.",
+                "description": "Desarrollo y mantenimiento de APIs RESTful robustas para integrar fluidamente servicios educativos externos con el ecosistema Moodle.<br/>Renovación de interfaces web internas utilizando HTML5, CSS y JavaScript, mejorando significativamente la usabilidad de las herramientas empresariales.<br/>Aporte de experiencia técnica al desarrollo de dos iniciativas tecnológicas europeas.",
                 "location": "Santander, España"
             }
         ]
@@ -90,6 +90,20 @@
     "education": {
         "title": "Educación",
         "items": [
+            {
+                "almaMater": "Google Cloud Skills Boost",
+                "degree": "Engineer AI Agents with Agent Development Kit (ADK)",
+                "date": "2026",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Project Management Institute",
+                "degree": "Fundamentals of Predictive Project Management",
+                "date": "2026",
+                "description": "",
+                "location": ""
+            },
             {
                 "almaMater": "LangChain",
                 "degree": "Introduction to LangGraph",
@@ -101,7 +115,7 @@
                 "almaMater": "Universidad Europea del Atlántico",
                 "degree": "Ingeniería de Software",
                 "date": "2023",
-                "description": "Graduado en Ingeniería de Software, con 5 matrículas de honor.",
+                "description": "Graduado en Ingeniería de Software con 5 matrículas de honor.",
                 "location": "Santander, España"
             },
             {
@@ -129,7 +143,7 @@
                 "almaMater": "International English Language Testing System",
                 "degree": "IELTS",
                 "date": "2019",
-                "description": "Certificado de inglés con un nivel de C1",
+                "description": "Certificado de inglés con un nivel C1",
                 "location": "Colombia"
             },
             {
@@ -142,26 +156,23 @@
         ]
     },
     "skills": {
-        "title": "Habilidades/Competencias",
+        "title": "Habilidades",
         "items": [
-            "Typescript/JavaScript",
-            "React/Next",
+            "TypeScript/JavaScript",
+            "React/Next.js",
             "React Native",
-            "Google Cloud",
-            "Firebase",
-            "BigQuery",
-            "Looker Studio",
-            "Firestore",
-            "Dialogflow",
-            "React Native",
-            "Git",
+            "Google Cloud (GCP)",
+            "Generative AI & LLMs",
+            "LangGraph & NLP",
+            "Dialogflow (CX & ES)",
+            "BigQuery & Data Pipelines",
+            "Firebase & Firestore",
             "Cloud Infrastructure",
-            "LLM",
-            "LLM multimodal",
-            "Dialogflow CX",
-            "Dialogflow ES",
-            "Customer service automation",
-            "Mongo DB",
+            "Enterprise Modernization",
+            "Customer Service Automation",
+            "Looker Studio",
+            "Git",
+            "MongoDB",
             "Moodle"
         ]
     },
@@ -170,12 +181,13 @@
         "sender": "Nombre de contacto",
         "senderExample": "Nombre u organización",
         "return": "Correo electrónico de contacto",
-        "returnExample": "jhon.doe@example.com",
+        "returnExample": "john.doe@example.com",
         "message": "Mensaje",
         "messageExample": "Hola..."
     },
     "data": {
         "linkedin": "https://linkedin.com/in/nicolás-calvache",
-        "github": "https://github.com/NullTrisp"
+        "github": "https://github.com/NullTrisp",
+        "email": "nicocalji@gmail.com"
     }
 }

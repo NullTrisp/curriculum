@@ -1,17 +1,17 @@
 {
-    "title": "Nicolás Calvache - Software Engineer in Spain | Full Stack, React & Google Cloud",
-    "description": "Explore the portfolio of Nicolás Calvache, Freelance Full Stack Developer and Software Engineer specializing in AI, Cloud Computing, and scalable web solutions with React.",
+    "title": "Nicolás Calvache - Software Engineer | Digital Engineering, AI & Google Cloud",
+    "description": "Explore the portfolio of Nicolás Calvache, Full Stack Software Engineer specializing in AI-driven solutions, Cloud Computing, and enterprise-grade scalable web architectures.",
     "language": "en",
     "profile": {
         "name": "Nicolás Calvache",
-        "position": "Full Stack Software Engineer",
-        "focus": "AI & Cloud Computing",
+        "position": "Senior Full Stack Software Engineer | Cloud Architecture & Backend Integrations",
+        "focus": "Digital Engineering & AI-First Solutions",
         "downloadCV": "Download_CV",
         "yearsActiveLabel": "YEARS ACTIVE:",
         "yearsActive": "06+",
         "coreStack": "CORE STACK:",
-        "coreStackTechs": "TYPESCRIPT-JAVASCRIPT / REACT-NEXT / GOOGLE CLOUD ",
-        "description": "Enthusiast of technology and innovation, with experience in the development of innovative and scalable solutions. My focus is on creating modern user interfaces and implementing technological solutions that improve user experience and operational efficiency of business processes. Offering software solutions globally and technology consulting & freelance development services from Santander, Spain.",
+        "coreStackTechs": "TYPESCRIPT / REACT-NEXT / GOOGLE CLOUD / GEN-AI",
+        "description": "Software Engineer specializing in Digital Engineering, Cloud Architecture, and AI-driven solutions. Proven experience designing scalable cloud infrastructures (GCP), modernizing applications, and implementing LLMs and conversational AI to improve operational efficiency. Passionate about bridging technical innovation with business needs to accelerate digital transformation and deliver robust enterprise-grade products.",
         "locationLabel": "LOCATION:",
         "location": "SANTANDER, CANTABRIA, SPAIN",
         "languagesLabel": "LANGUAGES:",
@@ -51,38 +51,38 @@
         "location": "Location",
         "experiences": [
             {
-                "title": "Software Engineer",
+                "title": "Software Engineer | Cloud & Tech Lead",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "August 2023 - Present",
-                "description": "Currently, I help design and develop end-to-end modules for the Rovozia product (Customer service, appointment management, and call management).<br/>With the design and implementation of data pipelines using BigQuery and Firebase, I facilitate the creation of audit reports and real-time performance dashboards.<br/>I act as the main technical contact point with clients, managing requirements and ensuring alignment with business needs.",
+                "description": "Architected and deployed high-availability cloud solutions (GCP) for a strategic client portfolio.<br/>Engineered robust RESTful APIs to bridge cloud platforms with on-premise infrastructures, automating data synchronization.<br/>Designed comprehensive observability systems using Grafana to monitor real-time metrics, ensuring 24/7 reliability for 200+ simultaneous virtual agents.<br/>Acted as Technical Lead for the Asturias Health Service (SESPA), defining architectural roadmaps and directing team execution.<br/>Built real-time data pipelines using BigQuery and Firebase to track system performance and guarantee 100% SLA auditability.",
                 "location": "Santander, Spain"
             },
             {
-                "title": "Freelancer",
+                "title": "Freelance Cloud & Software Engineer",
                 "company": "Lendit SL",
                 "date": "October 2024 - February 2025",
-                "description": "Developed a MVP as a proof of concept for the mobile application using React Native and TypeScript, implementing a robust and scalable state management with Redux.<br/>Designed the cloud architecture in Google Cloud Platform (GCP), optimizing the infrastructure to reduce initial operational costs without compromising the scalability of the startup.",
+                "description": "Designed a cost-optimized, highly scalable Google Cloud Platform (GCP) architecture, future-proofing the startup’s backend infrastructure.<br/>Developed a scalable MVP mobile application utilizing React Native, TypeScript, and Redux for efficient state management.",
                 "location": "Remote"
             },
             {
-                "title": "Software Engineer Intern",
+                "title": "Software Engineer - AI & Conversational Intern",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "June 2022 - June 2023",
-                "description": "Designed complex conversational flows for virtual phone agents using Dialogflow and NLP techniques, improving automation in customer service.<br/>Collaborated in the integration of these agents with telephony systems, ensuring a smooth and natural user experience.",
+                "description": "Engineered AI-driven conversational agents using Dialogflow and NLP, driving automation in enterprise customer service.<br/>Integrated modern AI microservices with legacy telephony systems to ensure a seamless digital transformation.",
                 "location": "Santander, Spain"
             },
             {
                 "title": "Co-lead Developer",
                 "company": "FUNIBER",
                 "date": "September 2021 - May 2022",
-                "description": "Co-led an agile team of 6 developers, coordinating task assignments and supervising code quality.<br/>Developed academic plugins and modules for the LMS ecosystem, using PHP, Mustache, and JavaScript.<br/>Acted as a bridge between the technical team and academic departments to define and prioritize new features.",
+                "description": "Co-led an Agile development team of 6 engineers, managing sprint prioritization, task orchestration, and code reviews.<br/>Modernized and optimized academic web modules for a large-scale LMS ecosystem using PHP, Mustache, and JavaScript.<br/>Bridged the gap between engineering and business stakeholders to translate requirements into technical deliverables.",
                 "location": "Santander, Spain"
             },
             {
                 "title": "Web Developer Intern",
                 "company": "FUNIBER",
                 "date": "September 2019 - September 2021",
-                "description": "Developed and maintained RESTful APIs for integration with the Moodle platform, ensuring connectivity of educational services.<br/>Implemented dynamic web interfaces with HTML5, CSS, and JavaScript, optimizing the usability of internal tools of the foundation.<br/>Participated in 2 European projects.",
+                "description": "Developed and maintained robust RESTful APIs to seamlessly integrate external educational services with the Moodle ecosystem.<br/>Revamped internal web interfaces using HTML5, CSS, and JavaScript, significantly improving enterprise tool usability.<br/>Contributed technical expertise to the development of two European technology initiatives.",
                 "location": "Santander, Spain"
             }
         ]
@@ -90,6 +90,20 @@
     "education": {
         "title": "Education",
         "items": [
+            {
+                "almaMater": "Google Cloud Skills Boost",
+                "degree": "Engineer AI Agents with Agent Development Kit (ADK)",
+                "date": "2026",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Project Management Institute",
+                "degree": "Fundamentals of Predictive Project Management",
+                "date": "2026",
+                "description": "",
+                "location": ""
+            },
             {
                 "almaMater": "LangChain",
                 "degree": "Introduction to LangGraph",
@@ -144,24 +158,21 @@
     "skills": {
         "title": "Skills",
         "items": [
-            "Typescript/JavaScript",
-            "React/Next",
+            "TypeScript/JavaScript",
+            "React/Next.js",
             "React Native",
-            "Google Cloud",
-            "Firebase",
-            "BigQuery",
-            "Looker Studio",
-            "Firestore",
-            "Dialogflow",
-            "React Native",
-            "Git",
+            "Google Cloud (GCP)",
+            "Generative AI & LLMs",
+            "LangGraph & NLP",
+            "Dialogflow (CX & ES)",
+            "BigQuery & Data Pipelines",
+            "Firebase & Firestore",
             "Cloud Infrastructure",
-            "LLM",
-            "LLM multimodal",
-            "Dialogflow CX",
-            "Dialogflow ES",
-            "Customer service automation",
-            "Mongo DB",
+            "Enterprise Modernization",
+            "Customer Service Automation",
+            "Looker Studio",
+            "Git",
+            "MongoDB",
             "Moodle"
         ]
     },
@@ -176,6 +187,7 @@
     },
     "data": {
         "linkedin": "https://linkedin.com/in/nicolás-calvache",
-        "github": "https://github.com/NullTrisp"
+        "github": "https://github.com/NullTrisp",
+        "email": "nicocalji@gmail.com"
     }
 }
