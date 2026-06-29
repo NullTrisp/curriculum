@@ -10,8 +10,8 @@ interface ProfileProps {
 export default async function Profile({ dictionary }: ProfileProps) {
     return (
         <section className="mb-20" id="profile">
-            <div className="flex flex-col md:flex-row items-center md:items-center gap-8 mb-10">
-                <div className="flex-shrink-0">
+            <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-10">
+                <div className="flex-shrink-0 mt-1 md:mt-2">
                     <Image
                         src="/profile.jpg"
                         alt={`${dictionary.profile.name}, ${dictionary.profile.position}`}
@@ -24,7 +24,8 @@ export default async function Profile({ dictionary }: ProfileProps) {
                 <div className="flex flex-col text-center md:text-left">
                     <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-3">
                         {dictionary.profile.name} <br className="block md:hidden" />
-                        <span className="text-slate-300 font-medium">| {dictionary.profile.position}</span>
+                        <br className="hidden md:block" />
+                        <span className="text-3xl md:text-4xl text-slate-300 font-medium">{dictionary.profile.position}</span>
                     </h1>
 
                     <p className="text-2xl md:text-3xl text-text-muted font-medium leading-snug max-w-3xl">

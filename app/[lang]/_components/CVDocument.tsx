@@ -331,7 +331,7 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
                 ))}
             </View>
 
-            <Text style={styles.footer}>Nicolás Calvache | {new Date().getFullYear()}</Text>
+            <Text style={styles.footer}>Nicolás Calvache Jiménez | {new Date().getFullYear()}</Text>
         </Page>
     </Document>
 );
