@@ -11,7 +11,7 @@
         "yearsActive": "03+",
         "coreStack": "CORE STACK:",
         "coreStackTechs": "TypeScript / React-Next / Node.js / Google Cloud / Gen-AI",
-        "description": "Technical Leader and Software Engineer specializing in Cloud Architecture (GCP), AI-driven solutions, and end-to-end project delivery. I combine deep technical expertise with robust project management skills (Agile & Predictive) to bridge the gap between business strategy and digital engineering. Proven track record of defining technical roadmaps, orchestrating cross-functional teams, and managing stakeholder expectations. Passionate about translating complex business requirements into scalable, enterprise-grade products that accelerate digital transformation on time and within scope.",
+        "description": "Tech Lead and Software Engineer specializing in modernizing enterprise architectures and automating core business processes through Cloud solutions and Generative AI. Proven track record of orchestrating cross-functional teams to design highly scalable, secure, and compliant systems that successfully bridge legacy infrastructures with modern cloud ecosystems. Passionate about leveraging AI-driven automation to accelerate digital transformation, optimize operational efficiency, and deliver high-impact enterprise products.",
         "locationLabel": "LOCATION:",
         "location": "Santander, Cantabria, Spain",
         "languagesLabel": "LANGUAGES:",
@@ -58,7 +58,7 @@
                 "location": "Santander, Spain"
             },
             {
-                "title": "Freelance Cloud & Software Engineer",
+                "title": "Freelance Cloud & Software Engineer (Part-time Consultant)",
                 "company": "<a href='https://www.linkedin.com/company/lendit-sl'>Lendit SL</a>",
                 "date": "October 2024 - February 2025",
                 "description": "• Designed and deployed a highly scalable GCP architecture from scratch, leveraging serverless pay-as-you-go solutions (Cloud Run, Cloud Storage, MongoDB Atlas) to optimize infrastructure costs to near zero.<br/>• Managed the end-to-end deployment and integration of their React Native mobile MVP, ensuring seamless synchronization between the mobile frontend and the cloud backend ecosystem to support a high-performance user experience.",
