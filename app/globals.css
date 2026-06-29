@@ -4,7 +4,6 @@
   --background: #0f172a;
   --foreground: #cbd5e1;
 
-  /* Retro Theme Colors */
   --color-primary: #3b82f6;
   --color-primary-dark: #1d4ed8;
   --color-mainframe-bg: #0f172a;
@@ -35,7 +34,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom Utilities */
 .bg-grid {
   background-size: 40px 40px;
   background-image: linear-gradient(to right, rgba(51, 65, 85, 0.1) 1px, transparent 1px),
@@ -58,7 +56,6 @@ body {
   }
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -75,7 +72,6 @@ body {
   background: #475569;
 }
 
-/* Experience description inline links */
 .experience-description a {
   color: var(--color-primary);
   text-decoration: underline;
