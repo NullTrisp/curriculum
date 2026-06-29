@@ -1,21 +1,21 @@
 {
-    "title": "Nicolás Calvache - Software Engineer | Ingeniería Digital, IA y Google Cloud",
-    "description": "Explora el portafolio de Nicolás Calvache, Full Stack Software Engineer especializado en soluciones impulsadas por IA, Cloud Computing y arquitecturas web escalables a nivel empresarial.",
+    "title": "Nicolás Calvache Jiménez - Tech Lead e Ingeniero de Software",
+    "description": "Explora el portafolio de Nicolás Calvache Jiménez, Tech Lead & Software Engineer especializado en soluciones impulsadas por IA, Computación en la Nube y arquitecturas web escalables de nivel empresarial.",
     "language": "es",
     "profile": {
-        "name": "Nicolás Calvache",
-        "position": "Senior Full Stack Software Engineer | Arquitectura Cloud e Integraciones Backend",
-        "focus": "Ingeniería Digital y Soluciones AI-First",
+        "name": "Nicolás Calvache Jiménez",
+        "position": "Tech Lead e Ingeniero de Software",
+        "focus": "Impulsando el éxito del cliente a través de soluciones escalables en la Nube (GCP) e impulsadas por IA.",
         "downloadCV": "Descargar_CV",
-        "yearsActiveLabel": "AÑOS ACTIVO:",
-        "yearsActive": "06+",
-        "coreStack": "TECNOLOGÍAS PRINCIPALES:",
-        "coreStackTechs": "TYPESCRIPT / REACT-NEXT / GOOGLE CLOUD / GEN-AI",
-        "description": "Software Engineer especializado en Ingeniería Digital, Arquitectura Cloud y soluciones impulsadas por IA. Experiencia demostrada en el diseño de infraestructuras en la nube escalables (GCP), modernización de aplicaciones e implementación de LLMs e IA conversacional para mejorar la eficiencia operativa. Apasionado por conectar la innovación técnica con las necesidades del negocio para acelerar la transformación digital y ofrecer productos robustos a nivel empresarial.",
+        "yearsActiveLabel": "AÑOS DE EXPERIENCIA:",
+        "yearsActive": "03+",
+        "coreStack": "STACK PRINCIPAL:",
+        "coreStackTechs": "TypeScript / React-Next / Node.js / Google Cloud / IA Generativa",
+        "description": "Líder Técnico e Ingeniero de Software especializado en Arquitectura Cloud (GCP), soluciones impulsadas por IA y entrega de proyectos de principio a fin (end-to-end). Combino una profunda experiencia técnica con sólidas habilidades de gestión de proyectos (Ágil y Predictivo) para acortar la brecha entre la estrategia de negocio y la ingeniería digital. Historial comprobado en la definición de hojas de ruta (roadmaps) técnicas, coordinación de equipos multifuncionales y gestión de las expectativas de los stakeholders. Apasionado por traducir requisitos comerciales complejos en productos escalables de nivel empresarial que aceleran la transformación digital, a tiempo y dentro del alcance.",
         "locationLabel": "UBICACIÓN:",
-        "location": "SANTANDER, CANTABRIA, ESPAÑA",
+        "location": "Santander, Cantabria, España",
         "languagesLabel": "IDIOMAS:",
-        "languages": "INGLÉS (AVANZADO PROFESIONAL) / ESPAÑOL (NATIVO)",
+        "languages": "Inglés (Profesional Avanzado) / Español (Nativo)",
         "informationLabel": "INFORMACIÓN",
         "contactLabel": "CONTACTO"
     },
@@ -46,50 +46,68 @@
     },
     "experience": {
         "title": "Historial Profesional",
-        "timeline": "Cronología",
+        "timeline": "Línea de tiempo",
         "role": "Rol y Organización",
         "location": "Ubicación",
         "experiences": [
             {
-                "title": "Software Engineer | Cloud & Tech Lead",
+                "title": "Ingeniero de Software | Cloud & Tech Lead",
                 "company": "Idrus Soluciones e Innovación",
-                "date": "Agosto de 2023 - Presente",
-                "description": "Diseño y despliegue de soluciones cloud de alta disponibilidad (GCP) para una cartera de clientes estratégicos.<br/>Desarrollo de APIs RESTful robustas para conectar plataformas en la nube con infraestructuras on-premise, automatizando la sincronización de datos.<br/>Diseño de sistemas de observabilidad completos utilizando Grafana para monitorizar métricas en tiempo real, asegurando una fiabilidad 24/7 para más de 200 agentes virtuales simultáneos.<br/>Líder Técnico para el Servicio de Salud del Principado de Asturias (SESPA), definiendo hojas de ruta arquitectónicas y dirigiendo la ejecución del equipo.<br/>Construcción de pipelines de datos en tiempo real usando BigQuery y Firebase para rastrear el rendimiento del sistema y garantizar la auditabilidad del SLA al 100%.",
+                "date": "Agosto 2023 - Presente",
+                "description": "<strong>Liderazgo Técnico y Telefonía con IA Generativa (Proyecto SESPA):</strong> Lideré la arquitectura y el despliegue de agentes telefónicos virtuales impulsados por Vertex AI para el Servicio de Salud del Principado de Asturias. Dirigí la hoja de ruta técnica para automatizar la gestión de citas médicas 24/7, procesando más de 50,000 minutos de llamadas mensuales y eliminando la pérdida de llamadas de pacientes mediante procesamiento avanzado de lenguaje natural.<br/><br/><strong>IA Generativa e Ingeniería de Producto Core:</strong> Desarrollé e integré capacidades de IA Generativa en las plataformas SaaS conversacionales insignia de la empresa (Rovozia) utilizando Vertex AI. Optimicé la infraestructura de telefonía principal para desplegar voicebots inteligentes capaces de entender el contexto, automatizar flujos administrativos complejos y ofrecer conversaciones fluidas y naturales sin intervención humana.<br/><br/><strong>Arquitectura Cloud e Ingeniería de Software:</strong> Diseñé y desarrollé APIs RESTful robustas en Node.js y pipelines de datos en tiempo real (BigQuery/Firebase) para soportar agentes de IA concurrentes de alto volumen. Gestioné la Infraestructura como Código (IaC) con Terraform y automaticé pipelines CI/CD a través de GitHub Actions/Cloud Build. Implementé observabilidad integral con Grafana y Looker Studio.<br/><br/><strong>Gestión Técnica de Proyectos:</strong> Acorté la brecha entre plataformas de IA en la nube e infraestructuras legacy on-premise, automatizando la sincronización de datos críticos. Traduje requisitos comerciales complejos en entregables técnicos escalables, asegurando una auditabilidad SLA del 99% y el cumplimiento de estrictos estándares de protección de datos.",
                 "location": "Santander, España"
             },
             {
-                "title": "Freelance Cloud & Software Engineer",
-                "company": "Lendit SL",
-                "date": "Octubre de 2024 - Febrero de 2025",
-                "description": "Diseño de una arquitectura en Google Cloud Platform (GCP) optimizada en costes y altamente escalable, preparando la infraestructura backend de la startup para el futuro.<br/>Desarrollo de un MVP de aplicación móvil escalable utilizando React Native, TypeScript y Redux para una gestión eficiente del estado.",
+                "title": "Ingeniero Cloud y de Software Freelance",
+                "company": "<a href='https://www.linkedin.com/company/lendit-sl'>Lendit SL</a>",
+                "date": "Octubre 2024 - Febrero 2025",
+                "description": "• Diseñé y desplegué desde cero una arquitectura GCP altamente escalable, aprovechando soluciones serverless de pago por uso (Cloud Run, Cloud Storage, MongoDB Atlas) para optimizar los costos de infraestructura a casi cero.<br/>• Gestioné el despliegue e integración de principio a fin de su MVP móvil en React Native, asegurando una sincronización perfecta entre el frontend móvil y el ecosistema backend en la nube para soportar una experiencia de usuario de alto rendimiento.",
                 "location": "Remoto"
             },
             {
-                "title": "Software Engineer - AI & Conversational Intern",
+                "title": "Ingeniero de Software - Becario de IA y Conversacional",
                 "company": "Idrus Soluciones e Innovación",
-                "date": "Junio de 2022 - Junio de 2023",
-                "description": "Desarrollo de agentes conversacionales impulsados por IA utilizando Dialogflow y NLP, impulsando la automatización en el servicio al cliente empresarial.<br/>Integración de microservicios de IA modernos con sistemas de telefonía heredados para asegurar una transformación digital fluida.",
+                "date": "Junio 2022 - Junio 2023",
+                "description": "• Diseñé y desarrollé un módulo de 'Buzón de Voz Avanzado' para la plataforma SaaS existente Rovozia, utilizando Dialogflow y Node.js para mejorar las capacidades de telefonía core y la experiencia del usuario.<br/>• Integré sin problemas estos microservicios impulsados por IA en la arquitectura de telefonía legacy, aumentando significativamente la eficiencia operativa al automatizar el manejo de 300 a 700 llamadas de clientes al día.",
                 "location": "Santander, España"
             },
             {
-                "title": "Co-lead Developer",
+                "title": "Co-líder de Desarrollo (Becario)",
                 "company": "FUNIBER",
-                "date": "Septiembre de 2021 - Mayo de 2022",
-                "description": "Co-liderazgo de un equipo de desarrollo ágil de 6 ingenieros, gestionando la priorización de sprints, la orquestación de tareas y las revisiones de código.<br/>Modernización y optimización de módulos web académicos para un ecosistema LMS a gran escala utilizando PHP, Mustache y JavaScript.<br/>Conexión entre ingeniería y stakeholders del negocio para traducir requisitos en entregables técnicos.",
+                "date": "Septiembre 2021 - Mayo 2022",
+                "description": "• Co-lideré un equipo de desarrollo Ágil de 6 becarios, gestionando la priorización de sprints, la orquestación de tareas y las revisiones de código.<br/>• Modernicé y optimicé módulos web académicos para un ecosistema LMS a gran escala utilizando PHP, Mustache y JavaScript.<br/>• Actué como enlace entre ingeniería y los stakeholders de negocio para traducir requisitos en entregables técnicos.",
                 "location": "Santander, España"
             },
             {
-                "title": "Web Developer Intern",
+                "title": "Desarrollador Web (Becario)",
                 "company": "FUNIBER",
-                "date": "Septiembre de 2019 - Septiembre de 2021",
-                "description": "Desarrollo y mantenimiento de APIs RESTful robustas para integrar fluidamente servicios educativos externos con el ecosistema Moodle.<br/>Renovación de interfaces web internas utilizando HTML5, CSS y JavaScript, mejorando significativamente la usabilidad de las herramientas empresariales.<br/>Aporte de experiencia técnica al desarrollo de dos iniciativas tecnológicas europeas.",
+                "date": "Septiembre 2019 - Septiembre 2021",
+                "description": "• Aporté experiencia técnica al desarrollo de dos importantes iniciativas europeas de tecnología educativa: <a href='https://www.funiber.blog/formacion-profesorado/2021/06/23/debate-ha-llegado-el-aprendizaje-virtual-para-quedarse'>LOVEDISTANCE</a> y <a href='https://www.funiber.org/proyectos/idi/koulu-hacia-desarrollo-metodologia-uso-movil-aulas-primaria'>KOULU</a>.<br/>• Desarrollé y mantuve APIs RESTful robustas para integrar de manera impecable servicios educativos externos con el ecosistema Moodle.<br/>• Renovación de interfaces web internas utilizando HTML5, CSS y JavaScript, mejorando significativamente la usabilidad de las herramientas corporativas.",
                 "location": "Santander, España"
             }
         ]
     },
     "education": {
-        "title": "Educación",
-        "items": [
+        "title": "Educación y Certificaciones",
+        "academicTitle": "Formación Académica",
+        "certificationsTitle": "Certificaciones",
+        "academic": [
+            {
+                "almaMater": "Universidad Europea del Atlántico",
+                "degree": "Ingeniería de Software",
+                "date": "2023",
+                "description": "Graduado en Ingeniería de Software con 5 matrículas de honor.",
+                "location": "Santander, España"
+            },
+            {
+                "almaMater": "Colegio Berchmans",
+                "degree": "Bachillerato",
+                "date": "2019",
+                "description": "",
+                "location": "Colombia"
+            }
+        ],
+        "certifications": [
             {
                 "almaMater": "Google Cloud Skills Boost",
                 "degree": "Engineer AI Agents with Agent Development Kit (ADK)",
@@ -99,24 +117,17 @@
             },
             {
                 "almaMater": "Project Management Institute",
-                "degree": "Fundamentals of Predictive Project Management",
+                "degree": "Fundamentos de Gestión Predictiva de Proyectos",
                 "date": "2026",
                 "description": "",
                 "location": ""
             },
             {
                 "almaMater": "LangChain",
-                "degree": "Introduction to LangGraph",
+                "degree": "Introducción a LangGraph",
                 "date": "2025",
                 "description": "",
                 "location": ""
-            },
-            {
-                "almaMater": "Universidad Europea del Atlántico",
-                "degree": "Ingeniería de Software",
-                "date": "2023",
-                "description": "Graduado en Ingeniería de Software con 5 matrículas de honor.",
-                "location": "Santander, España"
             },
             {
                 "almaMater": "Google Cloud",
@@ -142,52 +153,75 @@
             {
                 "almaMater": "International English Language Testing System",
                 "degree": "IELTS",
-                "date": "2019",
-                "description": "Certificado de inglés con un nivel C1",
-                "location": "Colombia"
-            },
-            {
-                "almaMater": "Colegio Berchmans",
-                "degree": "Bachillerato",
-                "date": "2019",
-                "description": "",
+                "date": "",
+                "description": "Certificación de Inglés nivel C1 con calificación general de 7",
                 "location": "Colombia"
             }
         ]
     },
     "skills": {
         "title": "Habilidades",
-        "items": [
-            "TypeScript/JavaScript",
-            "React/Next.js",
-            "React Native",
-            "Google Cloud (GCP)",
-            "Generative AI & LLMs",
-            "LangGraph & NLP",
-            "Dialogflow (CX & ES)",
-            "BigQuery & Data Pipelines",
-            "Firebase & Firestore",
-            "Cloud Infrastructure",
-            "Enterprise Modernization",
-            "Customer Service Automation",
-            "Looker Studio",
-            "Git",
-            "MongoDB",
-            "Moodle"
+        "categories": [
+            {
+                "name": "Cloud y DevOps",
+                "items": [
+                    "Google Cloud (GCP)",
+                    "Terraform (IaC)",
+                    "GitHub Actions & Cloud Build",
+                    "Grafana y Observabilidad"
+                ]
+            },
+            {
+                "name": "Backend y Datos",
+                "items": [
+                    "Node.js & ExpressJS",
+                    "BigQuery y Pipelines de Datos",
+                    "Firebase & Firestore",
+                    "MongoDB, MySQL & MariaDB"
+                ]
+            },
+            {
+                "name": "IA y NLP",
+                "items": [
+                    "IA Generativa y LLMs",
+                    "Vertex AI",
+                    "LangGraph (JS/TS SDK)",
+                    "Dialogflow (CX & ES)"
+                ]
+            },
+            {
+                "name": "Frontend y Móvil",
+                "items": [
+                    "TypeScript / JavaScript",
+                    "React / Next.js",
+                    "React Native"
+                ]
+            },
+            {
+                "name": "Gestión de Proyectos y Liderazgo",
+                "items": [
+                    "Liderazgo Técnico",
+                    "Metodologías Ágiles y Scrum",
+                    "Gestión Predictiva de Proyectos",
+                    "Comunicación con Stakeholders",
+                    "Jira"
+                ]
+            },
+            {
+                "name": "Herramientas y Otros",
+                "items": [
+                    "Git y Control de Versiones",
+                    "Modernización Empresarial",
+                    "Looker Studio",
+                    "Ecosistema Moodle"
+                ]
+            }
         ]
     },
-    "contact": {
-        "title": "Contacto",
-        "sender": "Nombre de contacto",
-        "senderExample": "Nombre u organización",
-        "return": "Correo electrónico de contacto",
-        "returnExample": "john.doe@example.com",
-        "message": "Mensaje",
-        "messageExample": "Hola..."
-    },
     "data": {
-        "linkedin": "https://linkedin.com/in/nicolás-calvache",
+        "linkedin": "https://linkedin.com/in/nicol%C3%A1s-calvache",
         "github": "https://github.com/NullTrisp",
-        "email": "nicocalji@gmail.com"
+        "email": "nicocalji@gmail.com",
+        "website": "https://nicolas-calvache.com/"
     }
 }
