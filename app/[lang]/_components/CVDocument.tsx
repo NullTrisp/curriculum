@@ -201,8 +201,19 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
                 </View>
 
                 <View style={styles.sidebarSection}>
-                    <Text style={styles.sidebarTitle}>{dictionary.education.title}</Text>
-                    {dictionary.education.items.map((edu: any, index: number) => (
+                    <Text style={styles.sidebarTitle}>{dictionary.education.academicTitle}</Text>
+                    {dictionary.education.academic.map((edu: any, index: number) => (
+                        <View key={index} style={{ marginBottom: 12 }}>
+                            <Text style={{ fontSize: 10, fontWeight: 'bold', color: '#334155' }}>{edu.degree}</Text>
+                            <Text style={{ fontSize: 9, color: '#3b82f6' }}>{edu.almaMater}</Text>
+                            <Text style={{ fontSize: 9, color: '#64748b' }}>{edu.date} {edu.location ? `| ${edu.location}` : ''}</Text>
+                        </View>
+                    ))}
+                </View>
+
+                <View style={styles.sidebarSection}>
+                    <Text style={styles.sidebarTitle}>{dictionary.education.certificationsTitle}</Text>
+                    {dictionary.education.certifications.map((edu: any, index: number) => (
                         <View key={index} style={{ marginBottom: 12 }}>
                             <Text style={{ fontSize: 10, fontWeight: 'bold', color: '#334155' }}>{edu.degree}</Text>
                             <Text style={{ fontSize: 9, color: '#3b82f6' }}>{edu.almaMater}</Text>
@@ -213,11 +224,16 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
 
                 <View style={styles.sidebarSection}>
                     <Text style={styles.sidebarTitle}>{dictionary.skills.title}</Text>
-                    <View style={styles.skillsContainer}>
-                        {dictionary.skills.items.map((skill: string, index: number) => (
-                            <Text key={index} style={styles.skillBadge}>{skill}</Text>
-                        ))}
-                    </View>
+                    {dictionary.skills.categories.map((category: { name: string, items: string[] }, catIndex: number) => (
+                        <View key={catIndex} style={{ marginBottom: 10 }}>
+                            <Text style={styles.sidebarLabel}>{category.name}</Text>
+                            <View style={styles.skillsContainer}>
+                                {category.items.map((skill: string, index: number) => (
+                                    <Text key={index} style={styles.skillBadge}>{skill}</Text>
+                                ))}
+                            </View>
+                        </View>
+                    ))}
                 </View>
             </View>
 

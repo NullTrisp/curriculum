@@ -4,18 +4,18 @@
     "language": "en",
     "profile": {
         "name": "Nicolás Calvache",
-        "position": "Senior Full Stack Software Engineer | Cloud Architecture & Backend Integrations",
-        "focus": "Digital Engineering & AI-First Solutions",
+        "position": "Senior Cloud & AI Software Engineer",
+        "focus": "Building scalable infrastructures on GCP and conversational solutions powered by LLMs",
         "downloadCV": "Download_CV",
         "yearsActiveLabel": "YEARS ACTIVE:",
-        "yearsActive": "06+",
+        "yearsActive": "03+",
         "coreStack": "CORE STACK:",
-        "coreStackTechs": "TYPESCRIPT / REACT-NEXT / GOOGLE CLOUD / GEN-AI",
+        "coreStackTechs": "TypeScript / React-Next / Google Cloud / Gen-AI",
         "description": "Software Engineer specializing in Digital Engineering, Cloud Architecture, and AI-driven solutions. Proven experience designing scalable cloud infrastructures (GCP), modernizing applications, and implementing LLMs and conversational AI to improve operational efficiency. Passionate about bridging technical innovation with business needs to accelerate digital transformation and deliver robust enterprise-grade products.",
         "locationLabel": "LOCATION:",
-        "location": "SANTANDER, CANTABRIA, SPAIN",
+        "location": "Santander, Cantabria, Spain",
         "languagesLabel": "LANGUAGES:",
-        "languages": "ENGLISH (ADVANCED PROFESSIONAL) / SPANISH (NATIVE)",
+        "languages": "English (Advanced Professional) / Spanish (Native)",
         "informationLabel": "INFORMATION",
         "contactLabel": "CONTACT"
     },
@@ -54,14 +54,14 @@
                 "title": "Software Engineer | Cloud & Tech Lead",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "August 2023 - Present",
-                "description": "Architected and deployed high-availability cloud solutions (GCP) for a strategic client portfolio.<br/>Engineered robust RESTful APIs to bridge cloud platforms with on-premise infrastructures, automating data synchronization.<br/>Designed comprehensive observability systems using Grafana to monitor real-time metrics, ensuring 24/7 reliability for 200+ simultaneous virtual agents.<br/>Acted as Technical Lead for the Asturias Health Service (SESPA), defining architectural roadmaps and directing team execution.<br/>Built real-time data pipelines using BigQuery and Firebase to track system performance and guarantee 100% SLA auditability.",
+                "description": "Architected and deployed high-availability cloud architectures on GCP, reducing downtime to zero for a strategic client portfolio (e.g., SESPA).<br/>Engineered robust RESTful APIs to bridge cloud platforms with on-premise infrastructures, automating data synchronization.<br/>Designed comprehensive observability systems using Grafana to monitor real-time metrics, ensuring 24/7 reliability for 200+ simultaneous virtual agents.<br/>Acted as Technical Lead for the Asturias Health Service (SESPA), defining architectural roadmaps and directing team execution.<br/>Built real-time data pipelines using BigQuery and Firebase to track system performance and guarantee 100% SLA auditability.",
                 "location": "Santander, Spain"
             },
             {
                 "title": "Freelance Cloud & Software Engineer",
                 "company": "Lendit SL",
                 "date": "October 2024 - February 2025",
-                "description": "Designed a cost-optimized, highly scalable Google Cloud Platform (GCP) architecture, future-proofing the startup’s backend infrastructure.<br/>Developed a scalable MVP mobile application utilizing React Native, TypeScript, and Redux for efficient state management.",
+                "description": "Led the GCP architecture from scratch for a startup, optimizing the initial budget by [X]% and supporting the launch of their React Native MVP to [Y] active users.",
                 "location": "Remote"
             },
             {
@@ -88,8 +88,26 @@
         ]
     },
     "education": {
-        "title": "Education",
-        "items": [
+        "title": "Education & Certifications",
+        "academicTitle": "Academic Background",
+        "certificationsTitle": "Certifications",
+        "academic": [
+            {
+                "almaMater": "Universidad Europea del Atlántico",
+                "degree": "Software Engineering",
+                "date": "2023",
+                "description": "Graduated in Software Engineering with 5 honors.",
+                "location": "Santander, Spain"
+            },
+            {
+                "almaMater": "Colegio Berchmans",
+                "degree": "Bachillerato",
+                "date": "2019",
+                "description": "",
+                "location": "Colombia"
+            }
+        ],
+        "certifications": [
             {
                 "almaMater": "Google Cloud Skills Boost",
                 "degree": "Engineer AI Agents with Agent Development Kit (ADK)",
@@ -110,13 +128,6 @@
                 "date": "2025",
                 "description": "",
                 "location": ""
-            },
-            {
-                "almaMater": "Universidad Europea del Atlántico",
-                "degree": "Software Engineering",
-                "date": "2023",
-                "description": "Graduated in Software Engineering with 5 honors.",
-                "location": "Santander, Spain"
             },
             {
                 "almaMater": "Google Cloud",
@@ -145,35 +156,48 @@
                 "date": "2019",
                 "description": "Certified in English with a C1 level",
                 "location": "Colombia"
-            },
-            {
-                "almaMater": "Colegio Berchmans",
-                "degree": "Bachillerato",
-                "date": "2019",
-                "description": "",
-                "location": "Colombia"
             }
         ]
     },
     "skills": {
         "title": "Skills",
-        "items": [
-            "TypeScript/JavaScript",
-            "React/Next.js",
-            "React Native",
-            "Google Cloud (GCP)",
-            "Generative AI & LLMs",
-            "LangGraph & NLP",
-            "Dialogflow (CX & ES)",
-            "BigQuery & Data Pipelines",
-            "Firebase & Firestore",
-            "Cloud Infrastructure",
-            "Enterprise Modernization",
-            "Customer Service Automation",
-            "Looker Studio",
-            "Git",
-            "MongoDB",
-            "Moodle"
+        "categories": [
+            {
+                "name": "Cloud & Data",
+                "items": [
+                    "Google Cloud (GCP)",
+                    "BigQuery & Data Pipelines",
+                    "Firebase & Firestore",
+                    "MongoDB"
+                ]
+            },
+            {
+                "name": "AI & NLP",
+                "items": [
+                    "Generative AI & LLMs",
+                    "LangGraph & NLP",
+                    "Dialogflow (CX & ES)"
+                ]
+            },
+            {
+                "name": "Frontend & App",
+                "items": [
+                    "TypeScript/JavaScript",
+                    "React/Next.js",
+                    "React Native"
+                ]
+            },
+            {
+                "name": "Other / Tools",
+                "items": [
+                    "Cloud Infrastructure",
+                    "Enterprise Modernization",
+                    "Customer Service Automation",
+                    "Looker Studio",
+                    "Git",
+                    "Moodle"
+                ]
+            }
         ]
     },
     "contact": {

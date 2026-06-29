@@ -16,7 +16,7 @@ export default async function Home({ params }: { params: Promise<any> }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-             __html: JSON.stringify({
+            __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
               "name": dictionary.profile.name,

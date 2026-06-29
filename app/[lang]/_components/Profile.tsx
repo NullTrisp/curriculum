@@ -9,15 +9,30 @@ interface ProfileProps {
 
 export default async function Profile({ dictionary }: ProfileProps) {
     return (
-        <section className="mb-20 pt-8" id="profile">
-            <div>
-                <Image src="/profile.jpg" alt={`${dictionary.profile.name}, ${dictionary.profile.position}`} width={192} height={192} priority className="h-48 w-48 square-full object-cover border-4 border-[var(--color-border-color)] shadow-lg" />
+        <section className="mb-20" id="profile">
+            <div className="flex flex-col md:flex-row items-center md:items-center gap-8 mb-10">
+                <div className="flex-shrink-0">
+                    <Image
+                        src="/profile.jpg"
+                        alt={`${dictionary.profile.name}, ${dictionary.profile.position}`}
+                        width={192}
+                        height={192}
+                        priority
+                        className="h-48 w-48 square-full object-cover border-4 border-[var(--color-border-color)] shadow-lg"
+                    />
+                </div>
+                <div className="flex flex-col text-center md:text-left">
+                    <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-3">
+                        {dictionary.profile.name} <br className="block md:hidden" />
+                        <span className="text-slate-300 font-medium">| {dictionary.profile.position}</span>
+                    </h1>
+
+                    <p className="text-2xl md:text-3xl text-text-muted font-medium leading-snug max-w-3xl">
+                        {dictionary.profile.focus}
+                    </p>
+                </div>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight mb-6 leading-tight">
-                {dictionary.profile.name} | {dictionary.profile.position}
-                <br />
-                <span className="text-text-muted">{dictionary.profile.focus}</span>
-            </h1>
+
             <div className="grid md:grid-cols-2 gap-10 items-start">
                 <div className="space-y-8">
                     <p className="text-lg text-slate-400 font-light leading-relaxed">
@@ -27,22 +42,22 @@ export default async function Profile({ dictionary }: ProfileProps) {
                         <DownloadPDF dictionary={dictionary} />
                     </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4 font-mono text-xs">
+                <div className="grid grid-cols-2 gap-4 text-sm">
                     <div className="p-4 border border-border-color bg-panel-bg/30">
-                        <div className="text-text-muted mb-2">{dictionary.profile.yearsActiveLabel}</div>
-                        <div className="text-white text-lg">{dictionary.profile.yearsActive}</div>
+                        <div className="text-slate-400 mb-2 font-mono text-xs uppercase tracking-wider">{dictionary.profile.yearsActiveLabel}</div>
+                        <div className="text-white text-xl font-medium">{dictionary.profile.yearsActive}</div>
                     </div>
                     <div className="p-4 border border-border-color bg-panel-bg/30">
-                        <div className="text-text-muted mb-2">{dictionary.profile.locationLabel}</div>
-                        <div className="text-white text-lg">{dictionary.profile.location}</div>
+                        <div className="text-slate-400 mb-2 font-mono text-xs uppercase tracking-wider">{dictionary.profile.locationLabel}</div>
+                        <div className="text-white text-xl font-medium">{dictionary.profile.location}</div>
                     </div>
                     <div className="p-4 border border-border-color bg-panel-bg/30">
-                        <div className="text-text-muted mb-2">{dictionary.profile.languagesLabel}</div>
-                        <div className="text-white text-lg">{dictionary.profile.languages}</div>
+                        <div className="text-slate-400 mb-2 font-mono text-xs uppercase tracking-wider">{dictionary.profile.languagesLabel}</div>
+                        <div className="text-white text-xl font-medium">{dictionary.profile.languages}</div>
                     </div>
                     <div className="p-4 border border-border-color bg-panel-bg/30">
-                        <div className="text-text-muted mb-2">{dictionary.profile.coreStack}</div>
-                        <div className="text-primary text-lg">{dictionary.profile.coreStackTechs}</div>
+                        <div className="text-slate-400 mb-2 font-mono text-xs uppercase tracking-wider">{dictionary.profile.coreStack}</div>
+                        <div className="text-primary text-xl font-medium">{dictionary.profile.coreStackTechs}</div>
                     </div>
                 </div>
             </div>
