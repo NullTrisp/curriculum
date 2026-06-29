@@ -184,6 +184,7 @@
                 "name": "IA y NLP",
                 "items": [
                     "IA Generativa y LLMs",
+                    "Vertex AI",
                     "LangGraph (JS/TS SDK)",
                     "Dialogflow (CX & ES)"
                 ]
@@ -202,7 +203,8 @@
                     "Liderazgo Técnico",
                     "Metodologías Ágiles y Scrum",
                     "Gestión Predictiva de Proyectos",
-                    "Comunicación con Stakeholders"
+                    "Comunicación con Stakeholders",
+                    "Jira"
                 ]
             },
             {
