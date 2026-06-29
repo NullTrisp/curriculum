@@ -1,7 +1,6 @@
 import Profile from "./_components/Profile";
 import Experience from "./_components/Experience";
 import Education from "./_components/Education";
-import Contact from "./_components/Contact";
 import Footer from "./_components/Footer";
 import { getDictionary } from "./dictionaries";
 import Skills from "./_components/Skills";

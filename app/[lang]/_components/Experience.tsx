@@ -23,10 +23,12 @@ export default function Experience({ dictionary }: ExperienceProps) {
                         <div className="font-mono text-primary text-sm font-semibold pt-1">{experience.date}</div>
                         <div>
                             <h3 className="text-lg font-bold text-white mb-1">{experience.title}</h3>
-                            <div className="text-base font-medium text-slate-300 mb-3">{experience.company}</div>
-                            <p className="text-sm text-slate-400 leading-relaxed max-w-2xl">
-                                <span dangerouslySetInnerHTML={{ __html: experience.description }}></span>
-                            </p>
+                            <div className="text-base font-medium text-slate-300 mb-3"
+                                dangerouslySetInnerHTML={{ __html: experience.company }}
+                            />
+                            <div className="experience-description text-sm text-slate-400 leading-relaxed max-w-2xl"
+                                dangerouslySetInnerHTML={{ __html: experience.description }}
+                            />
                         </div>
                         <div className="hidden md:block text-right text-sm text-slate-400 pt-1">{experience.location}</div>
                     </div>

@@ -4,14 +4,14 @@
     "language": "en",
     "profile": {
         "name": "Nicolás Calvache",
-        "position": "Senior Cloud & AI Software Engineer",
-        "focus": "Building scalable infrastructures on GCP and conversational solutions powered by LLMs",
+        "position": "Tech Lead & Software Engineer",
+        "focus": "Driving client success through scalable Cloud (GCP) & AI-driven solutions.",
         "downloadCV": "Download_CV",
         "yearsActiveLabel": "YEARS ACTIVE:",
         "yearsActive": "03+",
         "coreStack": "CORE STACK:",
-        "coreStackTechs": "TypeScript / React-Next / Google Cloud / Gen-AI",
-        "description": "Software Engineer specializing in Digital Engineering, Cloud Architecture, and AI-driven solutions. Proven experience designing scalable cloud infrastructures (GCP), modernizing applications, and implementing LLMs and conversational AI to improve operational efficiency. Passionate about bridging technical innovation with business needs to accelerate digital transformation and deliver robust enterprise-grade products.",
+        "coreStackTechs": "TypeScript / React-Next / Node.js / Google Cloud / Gen-AI",
+        "description": "Technical Leader and Software Engineer specializing in Cloud Architecture (GCP), AI-driven solutions, and end-to-end project delivery. I combine deep technical expertise with robust project management skills (Agile & Predictive) to bridge the gap between business strategy and digital engineering. Proven track record of defining technical roadmaps, orchestrating cross-functional teams, and managing stakeholder expectations. Passionate about translating complex business requirements into scalable, enterprise-grade products that accelerate digital transformation on time and within scope.",
         "locationLabel": "LOCATION:",
         "location": "Santander, Cantabria, Spain",
         "languagesLabel": "LANGUAGES:",
@@ -54,35 +54,35 @@
                 "title": "Software Engineer | Cloud & Tech Lead",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "August 2023 - Present",
-                "description": "Architected and deployed high-availability cloud architectures on GCP, reducing downtime to zero for a strategic client portfolio (e.g., SESPA).<br/>Engineered robust RESTful APIs to bridge cloud platforms with on-premise infrastructures, automating data synchronization.<br/>Designed comprehensive observability systems using Grafana to monitor real-time metrics, ensuring 24/7 reliability for 200+ simultaneous virtual agents.<br/>Acted as Technical Lead for the Asturias Health Service (SESPA), defining architectural roadmaps and directing team execution.<br/>Built real-time data pipelines using BigQuery and Firebase to track system performance and guarantee 100% SLA auditability.",
+                "description": "<strong>Technical Leadership & Gen-AI Telephony (SESPA Project):</strong> Spearheaded the architecture and deployment of Vertex AI-powered virtual telephone agents for the Asturias Health Service. Directed the technical roadmap to automate medical appointment management 24/7, handling 50,000+ call minutes monthly and eliminating lost patient calls using advanced natural language processing.<br/><br/><strong>Generative AI & Core Product Engineering:</strong> Developed and integrated Generative AI capabilities into the company's flagship conversational SaaS platforms (Rovozia) using Vertex AI. Optimized the core telephony infrastructure to deploy intelligent voicebots capable of understanding context, automating complex administrative flows, and delivering fluid, human-like conversations without human intervention.<br/><br/><strong>Cloud Architecture & Software Engineering:</strong> Engineered robust Node.js RESTful APIs and real-time data pipelines (BigQuery/Firebase) to support high-volume concurrent AI agents. Managed Infrastructure as Code (IaC) with Terraform and automated CI/CD pipelines via GitHub Actions/Cloud Build. Implemented comprehensive observability with Grafana and Looker Studio.<br/><br/><strong>Technical Project Management:</strong> Bridged the gap between cloud AI platforms and on-premise legacy infrastructures, automating critical data synchronization. Translated complex business requirements into scalable technical deliverables, ensuring 99% SLA auditability and compliance with strict data protection standards.",
                 "location": "Santander, Spain"
             },
             {
                 "title": "Freelance Cloud & Software Engineer",
-                "company": "Lendit SL",
+                "company": "<a href='https://www.linkedin.com/company/lendit-sl'>Lendit SL</a>",
                 "date": "October 2024 - February 2025",
-                "description": "Led the GCP architecture from scratch for a startup, optimizing the initial budget by [X]% and supporting the launch of their React Native MVP to [Y] active users.",
+                "description": "• Designed and deployed a highly scalable GCP architecture from scratch, leveraging serverless pay-as-you-go solutions (Cloud Run, Cloud Storage, MongoDB Atlas) to optimize infrastructure costs to near zero.<br/>• Managed the end-to-end deployment and integration of their React Native mobile MVP, ensuring seamless synchronization between the mobile frontend and the cloud backend ecosystem to support a high-performance user experience.",
                 "location": "Remote"
             },
             {
                 "title": "Software Engineer - AI & Conversational Intern",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "June 2022 - June 2023",
-                "description": "Engineered AI-driven conversational agents using Dialogflow and NLP, driving automation in enterprise customer service.<br/>Integrated modern AI microservices with legacy telephony systems to ensure a seamless digital transformation.",
+                "description": "• Designed and developed an 'Advanced Voicemail' module for the existing Rovozia SaaS platform, leveraging Dialogflow and Node.js to enhance core telephony capabilities and user experience.<br/>• Seamlessly integrated these AI-driven microservices into the legacy telephony architecture, significantly boosting operational efficiency by automating the handling of 300 to 700 customer calls daily.",
                 "location": "Santander, Spain"
             },
             {
-                "title": "Co-lead Developer",
+                "title": "Co-lead Developer Intern",
                 "company": "FUNIBER",
                 "date": "September 2021 - May 2022",
-                "description": "Co-led an Agile development team of 6 engineers, managing sprint prioritization, task orchestration, and code reviews.<br/>Modernized and optimized academic web modules for a large-scale LMS ecosystem using PHP, Mustache, and JavaScript.<br/>Bridged the gap between engineering and business stakeholders to translate requirements into technical deliverables.",
+                "description": "• Co-led an Agile development team of 6 interns, managing sprint prioritization, task orchestration, and code reviews.<br/>• Modernized and optimized academic web modules for a large-scale LMS ecosystem using PHP, Mustache, and JavaScript.<br/>• Bridged the gap between engineering and business stakeholders to translate requirements into technical deliverables.",
                 "location": "Santander, Spain"
             },
             {
                 "title": "Web Developer Intern",
                 "company": "FUNIBER",
                 "date": "September 2019 - September 2021",
-                "description": "Developed and maintained robust RESTful APIs to seamlessly integrate external educational services with the Moodle ecosystem.<br/>Revamped internal web interfaces using HTML5, CSS, and JavaScript, significantly improving enterprise tool usability.<br/>Contributed technical expertise to the development of two European technology initiatives.",
+                "description": "• Contributed technical expertise to the development of two major European educational technology initiatives: <a href='https://www.funiber.blog/formacion-profesorado/2021/06/23/debate-ha-llegado-el-aprendizaje-virtual-para-quedarse'>LOVEDISTANCE</a> and <a href='https://www.funiber.org/proyectos/idi/koulu-hacia-desarrollo-metodologia-uso-movil-aulas-primaria'>KOULU</a>.<br/>• Developed and maintained robust RESTful APIs to seamlessly integrate external educational services with the Moodle ecosystem.<br/>• Revamped internal web interfaces using HTML5, CSS, and JavaScript, significantly improving enterprise tool usability.",
                 "location": "Santander, Spain"
             }
         ]
@@ -153,8 +153,8 @@
             {
                 "almaMater": "International English Language Testing System",
                 "degree": "IELTS",
-                "date": "2019",
-                "description": "Certified in English with a C1 level",
+                "date": "",
+                "description": "Certified in English with a C1 level. Band 7 overall score",
                 "location": "Colombia"
             }
         ]
@@ -163,55 +163,63 @@
         "title": "Skills",
         "categories": [
             {
-                "name": "Cloud & Data",
+                "name": "Cloud & DevOps",
                 "items": [
                     "Google Cloud (GCP)",
+                    "Terraform (IaC)",
+                    "GitHub Actions & Cloud Build",
+                    "Grafana & Observability"
+                ]
+            },
+            {
+                "name": "Backend & Data",
+                "items": [
+                    "Node.js & ExpressJS",
                     "BigQuery & Data Pipelines",
                     "Firebase & Firestore",
-                    "MongoDB"
+                    "MongoDB, MySQL & MariaDB"
                 ]
             },
             {
                 "name": "AI & NLP",
                 "items": [
                     "Generative AI & LLMs",
-                    "LangGraph & NLP",
+                    "LangGraph (JS/TS SDK)",
                     "Dialogflow (CX & ES)"
                 ]
             },
             {
-                "name": "Frontend & App",
+                "name": "Frontend & Mobile",
                 "items": [
-                    "TypeScript/JavaScript",
-                    "React/Next.js",
+                    "TypeScript / JavaScript",
+                    "React / Next.js",
                     "React Native"
                 ]
             },
             {
-                "name": "Other / Tools",
+                "name": "Project Management & Leadership",
                 "items": [
-                    "Cloud Infrastructure",
+                    "Technical Leadership",
+                    "Agile & Scrum Methodologies",
+                    "Predictive Project Management",
+                    "Stakeholder Communication"
+                ]
+            },
+            {
+                "name": "Tools & Others",
+                "items": [
+                    "Git & Version Control",
                     "Enterprise Modernization",
-                    "Customer Service Automation",
                     "Looker Studio",
-                    "Git",
-                    "Moodle"
+                    "Moodle Ecosystem"
                 ]
             }
         ]
     },
-    "contact": {
-        "title": "Contact",
-        "sender": "Name of contact",
-        "senderExample": "Name or Org",
-        "return": "Contact email",
-        "returnExample": "john.doe@example.com",
-        "message": "Message",
-        "messageExample": "Hello..."
-    },
     "data": {
-        "linkedin": "https://linkedin.com/in/nicolás-calvache",
+        "linkedin": "https://linkedin.com/in/nicol%C3%A1s-calvache",
         "github": "https://github.com/NullTrisp",
-        "email": "nicocalji@gmail.com"
+        "email": "nicocalji@gmail.com",
+        "website": "https://nicolas-calvache.com/"
     }
 }

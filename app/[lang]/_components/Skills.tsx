@@ -25,7 +25,7 @@ export default function Skills({ dictionary }: SkillsProps) {
                             </div>
                             <div className="p-6 flex flex-wrap gap-2">
                                 {category.items.map((item, index) => (
-                                    <span key={index} className="px-2 py-1 text-xs font-mono border border-border-color text-text-muted bg-mainframe-bg">{item}</span>
+                                    <span key={index} className="px-2 py-1 text-xs font-mono border border-border-color text-text-muted bg-mainframe-bg">{item as string}</span>
                                 ))}
                             </div>
                         </div>
