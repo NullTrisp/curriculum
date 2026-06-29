@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 export default function Decorations() {
     const [activeSection, setActiveSection] = useState('profile');
 
-    const sections = ['profile', 'experience', 'education', 'skills', 'contact'];
+    const sections = ['profile', 'experience', 'education', 'skills'];
 
     useEffect(() => {
         const handleScroll = () => {
