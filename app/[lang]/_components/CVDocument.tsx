@@ -272,7 +272,7 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>{dictionary.experience.title}</Text>
                 {dictionary.experience.experiences.map((exp: any, index: number) => (
-                    <View key={index} style={styles.experienceItem}>
+                    <View key={index} style={styles.experienceItem} wrap={false}>
                         <View style={styles.expHeader}>
                             <Text style={styles.expTitle}>{exp.title}</Text>
                             <Text style={styles.expDate}>{exp.date}</Text>
@@ -290,13 +290,13 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>{dictionary.skills.title}</Text>
 
-                <View style={styles.skillRow}>
+                <View style={styles.skillRow} wrap={false}>
                     <Text style={styles.skillCategoryName}>{dictionary.profile.coreStack}</Text>
                     <Text style={styles.skillItemsText}>{dictionary.profile.coreStackTechs}</Text>
                 </View>
 
                 {dictionary.skills.categories.map((category: { name: string, items: string[] }, catIndex: number) => (
-                    <View key={catIndex} style={styles.skillRow}>
+                    <View key={catIndex} style={styles.skillRow} wrap={false}>
                         <Text style={styles.skillCategoryName}>{category.name}</Text>
                         <Text style={styles.skillItemsText}>{category.items.join(', ')}</Text>
                     </View>
@@ -306,7 +306,7 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>{dictionary.education.academicTitle}</Text>
                 {dictionary.education.academic.map((edu: any, index: number) => (
-                    <View key={index} style={styles.eduItem}>
+                    <View key={index} style={styles.eduItem} wrap={false}>
                         <View style={styles.eduHeader}>
                             <Text style={styles.eduDegree}>{edu.degree}</Text>
                             <Text style={styles.eduDate}>{edu.date}</Text>
@@ -321,7 +321,7 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>{dictionary.education.certificationsTitle}</Text>
                 {dictionary.education.certifications.map((cert: any, index: number) => (
-                    <View key={index} style={styles.eduItem}>
+                    <View key={index} style={styles.eduItem} wrap={false}>
                         <View style={styles.eduHeader}>
                             <Text style={styles.eduDegree}>{cert.degree}</Text>
                             <Text style={styles.eduDate}>{cert.date}</Text>
