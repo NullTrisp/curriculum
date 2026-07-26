@@ -224,7 +224,6 @@
     },
     "projects": {
         "title": "Proyectos",
-        "webOnlyLabel": "SOLO_WEB",
         "openProjectLabel": "Abrir proyecto",
         "items": [
             {
