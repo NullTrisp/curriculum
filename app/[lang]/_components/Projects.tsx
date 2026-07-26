@@ -13,9 +13,6 @@ export default function Projects({ dictionary }: ProjectsProps) {
                     {dictionary.projects.title}
                 </h2>
                 <div className="flex-1 h-px bg-border-color"></div>
-                <span className="hidden sm:block text-[10px] font-mono text-primary tracking-widest">
-                    {dictionary.projects.webOnlyLabel}
-                </span>
             </div>
 
             <div className="grid gap-6">
