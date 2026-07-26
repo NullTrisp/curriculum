@@ -41,6 +41,10 @@
             {
                 "title": "Skills",
                 "href": "#skills"
+            },
+            {
+                "title": "Projects",
+                "href": "#projects"
             }
         ]
     },
@@ -214,6 +218,26 @@
                     "Enterprise Modernization",
                     "Looker Studio",
                     "Moodle Ecosystem"
+                ]
+            }
+        ]
+    },
+    "projects": {
+        "title": "Projects",
+        "webOnlyLabel": "WEB_ONLY",
+        "openProjectLabel": "Open project",
+        "items": [
+            {
+                "title": "Turn an Android Phone into a Remote Ubuntu Server",
+                "description": "An infrastructure experiment that runs Ubuntu 26.04 on Android with Termux and PRoot, enables secure SSH access, and exposes it remotely through a Cloudflare Tunnel protected by Cloudflare Access.",
+                "href": "https://blog.nicolas-calvache.com/en/tech/android-server",
+                "category": "Infrastructure experiment",
+                "date": "July 2026",
+                "tags": [
+                    "Android",
+                    "Ubuntu",
+                    "SSH",
+                    "Cloudflare"
                 ]
             }
         ]
