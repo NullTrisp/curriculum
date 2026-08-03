@@ -79,7 +79,7 @@ export default function Education({ dictionary }: EducationProps) {
             <div className="mb-12">
                 <h3 className="text-lg font-bold text-primary mb-6">{dictionary.education.academicTitle}</h3>
                 <div className="grid md:grid-cols-2 gap-6">
-                    {dictionary.education.academic.map((item: any, index: number) => (
+                    {dictionary.education.academic.map((item, index: number) => (
                         <div key={index} className="group border border-border-color bg-panel-bg/20">
                             <div className="flex justify-between items-center p-3 border-b border-border-color bg-panel-bg/50">
                                 <span className="text-xs font-mono text-primary uppercase tracking-wider flex items-center">
@@ -109,7 +109,7 @@ export default function Education({ dictionary }: EducationProps) {
             <div>
                 <h3 className="text-lg font-bold text-primary mb-6">{dictionary.education.certificationsTitle}</h3>
                 <div className="grid md:grid-cols-2 gap-6">
-                    {dictionary.education.certifications.map((item: any, index: number) => (
+                    {dictionary.education.certifications.map((item, index: number) => (
                         <div key={index} className="group border border-border-color bg-panel-bg/20">
                             <div className="flex justify-between items-center p-3 border-b border-border-color bg-panel-bg/50">
                                 <span className="text-xs font-mono text-primary uppercase tracking-wider flex items-center">

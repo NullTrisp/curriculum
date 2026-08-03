@@ -5,17 +5,18 @@
     "profile": {
         "name": "Nicolás Calvache Jiménez",
         "position": "Tech Lead e Ingeniero de Software",
+        "pdfHeadline": "Ingeniero de IA | IA Conversacional | Voicebots | Agentes LLM | Node.js | Google Cloud",
         "focus": "Impulsando el éxito del cliente a través de soluciones escalables en la Nube (GCP) e impulsadas por IA.",
         "downloadCV": "Descargar_CV",
         "yearsActiveLabel": "AÑOS DE EXPERIENCIA:",
-        "yearsActive": "03+",
+        "yearsActive": "04+",
         "coreStack": "STACK PRINCIPAL:",
-        "coreStackTechs": "TypeScript / React-Next / Node.js / Google Cloud / IA Generativa",
-        "description": "Líder Técnico e Ingeniero de Software especializado en Arquitectura Cloud (GCP), soluciones impulsadas por IA y entrega de proyectos de principio a fin (end-to-end). Combino una profunda experiencia técnica con sólidas habilidades de gestión de proyectos (Ágil y Predictivo) para acortar la brecha entre la estrategia de negocio y la ingeniería digital. Historial comprobado en la definición de hojas de ruta (roadmaps) técnicas, coordinación de equipos multifuncionales y gestión de las expectativas de los stakeholders. Apasionado por traducir requisitos comerciales complejos en productos escalables de nivel empresarial que aceleran la transformación digital, a tiempo y dentro del alcance.",
+        "coreStackTechs": "TypeScript / React / Next.js / Node.js / Google Cloud / IA Generativa",
+        "description": "Ingeniero de IA y Tech Lead con 4 años de experiencia desarrollando sistemas de IA conversacional y voicebots en producción sobre Google Cloud. He diseñado y desplegado soluciones de voicebots con Vertex AI que gestionan más de 100.000 llamadas al mes, junto con sistemas conversacionales basados en Dialogflow, agentes LLM, APIs Node.js, pipelines de datos e infraestructura cloud con Terraform, CI/CD, observabilidad y controles alineados con el RGPD.",
         "locationLabel": "UBICACIÓN:",
         "location": "Santander, Cantabria, España",
         "languagesLabel": "IDIOMAS:",
-        "languages": "Inglés (Profesional Avanzado) / Español (Nativo)",
+        "languages": "Español - Nativo | Inglés - C1",
         "informationLabel": "INFORMACIÓN",
         "contactLabel": "CONTACTO"
     },
@@ -49,23 +50,23 @@
         ]
     },
     "experience": {
-        "title": "Historial Profesional",
+        "title": "Experiencia Profesional",
         "timeline": "Línea de tiempo",
         "role": "Rol y Organización",
         "location": "Ubicación",
         "experiences": [
             {
-                "title": "Ingeniero de Software | Cloud & Tech Lead",
+                "title": "Ingeniero de Software y Tech Lead - IA Conversacional y Cloud",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "Agosto 2023 - Presente",
-                "description": "• Lideré la arquitectura y el despliegue de agentes telefónicos virtuales basados en Vertex AI para el Servicio de Salud del Principado de Asturias (SESPA) dentro de la plataforma SaaS de Rovozia. Automaticé la gestión de citas médicas 24/7, gestionando con éxito más de 100.000 llamadas al mes y eliminando la pérdida de llamadas de pacientes mediante Procesamiento de Lenguaje Natural (PLN) avanzado.<br/>• Desarrollé e integré capacidades de IA Generativa en el producto SaaS principal, optimizando la infraestructura central de telefonía para desplegar voicebots con comprensión del contexto, capaces de automatizar flujos administrativos complejos sin intervención humana.<br/>• Desarrollé robustas APIs RESTful en Node.js y pipelines de datos en tiempo real (BigQuery, Firebase) para soportar un alto volumen de agentes de IA concurrentes ejecutándose en todo el ecosistema.<br/>• Gestioné la Infraestructura como Código (IaC) con Terraform y automaticé los pipelines de CI/CD mediante GitHub Actions y Cloud Build para realizar actualizaciones de la plataforma sin interrupciones.<br/>• Implementé paneles de control integrales (dashboards) para la observabilidad y monitorización de la plataforma utilizando Grafana y Looker Studio.<br/>• Integré el SaaS de IA en la nube con las infraestructuras heredadas on-premise (locales) de los clientes, automatizando la sincronización de datos críticos y traduciendo requisitos de negocio complejos en entregables técnicos escalables.<br/>• Garanticé una auditabilidad del SLA del 99% y un estricto cumplimiento de los estándares de protección de datos en toda la plataforma SaaS.",
+                "description": "• Diseñé y desplegué voicebots con Vertex AI para el Servicio de Salud del Principado de Asturias (SESPA), automatizando la gestión de citas 24/7 y más de 100.000 llamadas al mes.<br/>• Desplegué agentes de voz salientes en producción para Mutuas, orquestando hasta 160.000 llamadas al mes y derivando a los pacientes contactados a citas presenciales o con enfermería. Alcancé tasas de contacto de hasta el 70%, agilizando los procesos internos de gestión de bajas laborales.<br/>• Desarrollé agentes de IA Generativa y LLM con contexto para automatizar flujos administrativos complejos en la plataforma SaaS Rovozia.<br/>• Implementé APIs REST en Node.js y pipelines de datos en tiempo real con BigQuery y Firebase para agentes de IA concurrentes.<br/>• Gestioné infraestructura en Google Cloud con Terraform y automaticé CI/CD mediante GitHub Actions y Cloud Build.<br/>• Entregué observabilidad con Grafana y Looker Studio, integraciones con sistemas legacy, disponibilidad del SLA del 99% y controles alineados con el RGPD.",
                 "location": "Santander, España"
             },
             {
                 "title": "Ingeniero Cloud y de Software Freelance",
                 "company": "<a href='https://www.linkedin.com/company/lendit-sl'>Lendit SL</a>",
                 "date": "Octubre 2024 - Febrero 2025",
-                "description": "• Diseñé y desplegué desde cero una arquitectura GCP altamente escalable, aprovechando soluciones serverless de pago por uso (Cloud Run, Cloud Storage, MongoDB Atlas) para optimizar los costos de infraestructura a casi cero.<br/>• Gestioné el despliegue e integración de principio a fin de su MVP móvil en React Native, asegurando una sincronización perfecta entre el frontend móvil y el ecosistema backend en la nube para soportar una experiencia de usuario de alto rendimiento.",
+                "description": "• Diseñé y desplegué una arquitectura serverless en Google Cloud con Cloud Run, Cloud Storage y MongoDB Atlas, reduciendo los costes de infraestructura a casi cero.<br/>• Entregué el despliegue y la integración backend de principio a fin de un MVP móvil en React Native.",
                 "location": "Remoto"
             },
             {
@@ -79,21 +80,21 @@
                 "title": "Co-líder de Desarrollo (Becario)",
                 "company": "FUNIBER",
                 "date": "Septiembre 2021 - Mayo 2022",
-                "description": "• Co-lideré un equipo de desarrollo Ágil de 6 becarios, gestionando la priorización de sprints, la orquestación de tareas y las revisiones de código.<br/>• Modernicé y optimicé módulos web académicos para un ecosistema LMS a gran escala utilizando PHP, Mustache y JavaScript.<br/>• Actué como enlace entre ingeniería y los stakeholders de negocio para traducir requisitos en entregables técnicos.",
+                "description": "• Co-lideré un equipo Ágil de 6 becarios, gestionando prioridades, entregas y revisiones de código.<br/>• Modernicé módulos LMS con PHP, Mustache y JavaScript y traduje requisitos de stakeholders en entregables técnicos.",
                 "location": "Santander, España"
             },
             {
                 "title": "Desarrollador Web (Becario)",
                 "company": "FUNIBER",
                 "date": "Septiembre 2019 - Septiembre 2021",
-                "description": "• Aporté experiencia técnica al desarrollo de dos importantes iniciativas europeas de tecnología educativa: <a href='https://www.funiber.blog/formacion-profesorado/2021/06/23/debate-ha-llegado-el-aprendizaje-virtual-para-quedarse'>LOVEDISTANCE</a> y <a href='https://www.funiber.org/proyectos/idi/koulu-hacia-desarrollo-metodologia-uso-movil-aulas-primaria'>KOULU</a>.<br/>• Desarrollé y mantuve APIs RESTful robustas para integrar de manera impecable servicios educativos externos con el ecosistema Moodle.<br/>• Renovación de interfaces web internas utilizando HTML5, CSS y JavaScript, mejorando significativamente la usabilidad de las herramientas corporativas.",
+                "description": "• Contribuí a las iniciativas europeas de EdTech <a href='https://www.funiber.blog/formacion-profesorado/2021/06/23/debate-ha-llegado-el-aprendizaje-virtual-para-quedarse'>LOVEDISTANCE</a> y <a href='https://www.funiber.org/proyectos/idi/koulu-hacia-desarrollo-metodologia-uso-movil-aulas-primaria'>KOULU</a>.<br/>• Desarrollé APIs REST para integraciones con Moodle y mejoré interfaces internas con HTML5, CSS y JavaScript.",
                 "location": "Santander, España"
             }
         ]
     },
     "education": {
         "title": "Educación y Certificaciones",
-        "academicTitle": "Formación Académica",
+        "academicTitle": "Educación",
         "certificationsTitle": "Certificaciones",
         "academic": [
             {
@@ -105,7 +106,7 @@
             },
             {
                 "almaMater": "Colegio Berchmans",
-                "degree": "Bachillerato",
+                "degree": "Bachillerato Bilingüe",
                 "date": "2019",
                 "description": "",
                 "location": "Colombia"
@@ -129,6 +130,20 @@
             {
                 "almaMater": "LangChain",
                 "degree": "Introducción a LangGraph",
+                "date": "2025",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Centro Criptológico Nacional (CCN)",
+                "degree": "Curso de Gestión de Cibercrisis",
+                "date": "2025",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Centro Criptológico Nacional (CCN)",
+                "degree": "Curso de Trazabilidad del Dato",
                 "date": "2025",
                 "description": "",
                 "location": ""
@@ -212,12 +227,14 @@
                 ]
             },
             {
-                "name": "Herramientas y Otros",
+                "name": "Desarrollo asistido por IA y Herramientas",
                 "items": [
-                    "Git y Control de Versiones",
-                    "Modernización Empresarial",
-                    "Looker Studio",
-                    "Ecosistema Moodle"
+                    "OpenAI Codex",
+                    "Hermes Agent",
+                    "Agentes de programación con IA",
+                    "Flujos de desarrollo agénticos",
+                    "Git",
+                    "Looker Studio"
                 ]
             }
         ]
@@ -245,6 +262,7 @@
         "linkedin": "https://linkedin.com/in/nicol%C3%A1s-calvache",
         "github": "https://github.com/NullTrisp",
         "email": "nicocalji@gmail.com",
+        "phone": "+34 654 548 515",
         "website": "https://nicolas-calvache.com/"
     }
 }

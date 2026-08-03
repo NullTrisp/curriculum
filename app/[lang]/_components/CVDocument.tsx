@@ -1,41 +1,44 @@
 import React from 'react';
-import { Page, Text, View, Document, StyleSheet, Link } from '@react-pdf/renderer';
+import { Page, Text, View, Document, StyleSheet, Link, Font } from '@react-pdf/renderer';
 import { Dictionary } from '../dictionaries';
+
+Font.registerHyphenationCallback(word => [word]);
 
 const styles = StyleSheet.create({
     page: {
         flexDirection: 'column',
         backgroundColor: '#FFFFFF',
         fontFamily: 'Helvetica',
-        padding: 40,
+        padding: 34,
+        paddingBottom: 28,
     },
     header: {
-        marginBottom: 20,
+        marginBottom: 12,
         alignItems: 'center',
     },
     name: {
-        fontSize: 28,
+        fontSize: 24,
         fontWeight: 'bold',
         color: '#000000',
         textTransform: 'uppercase',
-        marginBottom: 8,
+        marginBottom: 5,
     },
     title: {
-        fontSize: 11,
+        fontSize: 10,
         fontWeight: 'bold',
         color: '#000000',
-        marginBottom: 8,
+        marginBottom: 6,
     },
     contactInfo: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         justifyContent: 'center',
         alignItems: 'center',
-        fontSize: 10,
+        fontSize: 9,
         color: '#000000',
     },
     contactSeparator: {
-        marginHorizontal: 6,
+        marginHorizontal: 4,
         color: '#000000',
     },
     contactLink: {
@@ -43,67 +46,67 @@ const styles = StyleSheet.create({
         textDecoration: 'none',
     },
     section: {
-        marginBottom: 20,
+        marginBottom: 12,
     },
     sectionTitle: {
         fontSize: 12,
         fontWeight: 'bold',
         color: '#1e293b',
         textTransform: 'uppercase',
-        marginBottom: 10,
+        marginBottom: 7,
         borderBottomWidth: 1,
         borderBottomColor: '#e2e8f0',
         paddingBottom: 4,
     },
     summaryText: {
-        fontSize: 10,
+        fontSize: 9.2,
         color: '#334155',
-        lineHeight: 1.5,
+        lineHeight: 1.35,
     },
     experienceItem: {
-        marginBottom: 15,
+        marginBottom: 9,
     },
     expHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'flex-start',
-        marginBottom: 4,
+        marginBottom: 2,
     },
     expTitle: {
-        fontSize: 11,
+        fontSize: 10,
         fontWeight: 'bold',
         color: '#0f172a',
     },
     expDate: {
-        fontSize: 10,
+        fontSize: 9,
         color: '#64748b',
         fontFamily: 'Helvetica-Oblique',
     },
     expCompany: {
-        fontSize: 10,
+        fontSize: 9,
         color: '#3b82f6',
-        marginBottom: 6,
+        marginBottom: 3,
     },
     companyLocation: {
         color: '#64748b',
     },
     expDesc: {
-        fontSize: 10,
+        fontSize: 9.2,
         color: '#334155',
-        lineHeight: 1.5,
-        marginBottom: 4,
+        lineHeight: 1.3,
+        marginBottom: 2,
     },
     eduItem: {
-        marginBottom: 12,
+        marginBottom: 7,
     },
     eduHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'flex-start',
-        marginBottom: 4,
+        marginBottom: 2,
     },
     eduDegree: {
-        fontSize: 10,
+        fontSize: 9.2,
         fontWeight: 'bold',
         color: '#0f172a',
         flex: 1,
@@ -111,31 +114,26 @@ const styles = StyleSheet.create({
         lineHeight: 1.3,
     },
     eduDate: {
-        fontSize: 10,
+        fontSize: 9,
         color: '#64748b',
         fontFamily: 'Helvetica-Oblique',
         flexShrink: 0,
     },
     eduSchool: {
-        fontSize: 10,
+        fontSize: 9,
         color: '#475569',
     },
     skillRow: {
-        flexDirection: 'row',
-        marginBottom: 6,
-        alignItems: 'flex-start',
+        marginBottom: 4,
     },
     skillCategoryName: {
-        fontSize: 10,
-        fontWeight: 'bold',
+        fontFamily: 'Helvetica-Bold',
         color: '#334155',
-        width: '25%',
     },
     skillItemsText: {
-        fontSize: 10,
+        fontSize: 9.2,
         color: '#475569',
-        width: '75%',
-        lineHeight: 1.4,
+        lineHeight: 1.3,
     },
     footer: {
         position: 'absolute',
@@ -237,11 +235,16 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
             <View style={styles.header}>
                 <Text style={styles.name}>{dictionary.profile.name}</Text>
                 <Text style={styles.title}>
-                    {dictionary.profile.position} | {dictionary.profile.coreStackTechs.split(' / ').join(' | ')}
+                    {dictionary.profile.pdfHeadline}
                 </Text>
 
                 <View style={styles.contactInfo}>
                     <Text>{dictionary.profile.location}</Text>
+
+                    <Text style={styles.contactSeparator}>|</Text>
+                    <Link style={styles.contactLink} href={`tel:${dictionary.data.phone.replace(/\s/g, '')}`}>
+                        {dictionary.data.phone}
+                    </Link>
 
                     <Text style={styles.contactSeparator}>|</Text>
                     <Link style={styles.contactLink} href={`mailto:${dictionary.data.email}`}>
@@ -271,7 +274,7 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
 
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>{dictionary.experience.title}</Text>
-                {dictionary.experience.experiences.map((exp: any, index: number) => (
+                {dictionary.experience.experiences.map((exp, index: number) => (
                     <View key={index} style={styles.experienceItem} wrap={false}>
                         <View style={styles.expHeader}>
                             <Text style={styles.expTitle}>{exp.title}</Text>
@@ -287,25 +290,22 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
                 ))}
             </View>
 
-            <View style={styles.section}>
+            <View style={styles.section} break>
                 <Text style={styles.sectionTitle}>{dictionary.skills.title}</Text>
-
-                <View style={styles.skillRow} wrap={false}>
-                    <Text style={styles.skillCategoryName}>{dictionary.profile.coreStack}</Text>
-                    <Text style={styles.skillItemsText}>{dictionary.profile.coreStackTechs}</Text>
-                </View>
 
                 {dictionary.skills.categories.map((category: { name: string, items: string[] }, catIndex: number) => (
                     <View key={catIndex} style={styles.skillRow} wrap={false}>
-                        <Text style={styles.skillCategoryName}>{category.name}</Text>
-                        <Text style={styles.skillItemsText}>{category.items.join(', ')}</Text>
+                        <Text style={styles.skillItemsText}>
+                            <Text style={styles.skillCategoryName}>{category.name}: </Text>
+                            {category.items.join(', ')}
+                        </Text>
                     </View>
                 ))}
             </View>
 
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>{dictionary.education.academicTitle}</Text>
-                {dictionary.education.academic.map((edu: any, index: number) => (
+                {dictionary.education.academic.map((edu, index: number) => (
                     <View key={index} style={styles.eduItem} wrap={false}>
                         <View style={styles.eduHeader}>
                             <Text style={styles.eduDegree}>{edu.degree}</Text>
@@ -320,7 +320,7 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
 
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>{dictionary.education.certificationsTitle}</Text>
-                {dictionary.education.certifications.map((cert: any, index: number) => (
+                {dictionary.education.certifications.map((cert, index: number) => (
                     <View key={index} style={styles.eduItem} wrap={false}>
                         <View style={styles.eduHeader}>
                             <Text style={styles.eduDegree}>{cert.degree}</Text>
@@ -331,7 +331,12 @@ export const CVDocument = ({ dictionary }: CVDocumentProps) => (
                 ))}
             </View>
 
-            <Text style={styles.footer}>Nicolás Calvache Jiménez | {new Date().getFullYear()}</Text>
+            <View style={styles.section}>
+                <Text style={styles.sectionTitle}>{dictionary.profile.languagesLabel.replace(':', '')}</Text>
+                <Text style={styles.summaryText}>{dictionary.profile.languages}</Text>
+            </View>
+
+            <Text fixed style={styles.footer}>{dictionary.profile.name} | {new Date().getFullYear()}</Text>
         </Page>
     </Document>
 );

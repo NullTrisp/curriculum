@@ -5,17 +5,18 @@
     "profile": {
         "name": "Nicolás Calvache Jiménez",
         "position": "Tech Lead & Software Engineer",
+        "pdfHeadline": "AI Engineer | Conversational AI | Voicebots | LLM Agents | Node.js | Google Cloud",
         "focus": "Driving client success through scalable Cloud (GCP) & AI-driven solutions.",
         "downloadCV": "Download_CV",
         "yearsActiveLabel": "YEARS ACTIVE:",
-        "yearsActive": "03+",
+        "yearsActive": "04+",
         "coreStack": "CORE STACK:",
-        "coreStackTechs": "TypeScript / React-Next / Node.js / Google Cloud / Gen-AI",
-        "description": "Tech Lead and Software Engineer specializing in modernizing enterprise architectures and automating core business processes through Cloud solutions and Generative AI. Proven track record of orchestrating cross-functional teams to design highly scalable, secure, and compliant systems that successfully bridge legacy infrastructures with modern cloud ecosystems. Passionate about leveraging AI-driven automation to accelerate digital transformation, optimize operational efficiency, and deliver high-impact enterprise products.",
+        "coreStackTechs": "TypeScript / React / Next.js / Node.js / Google Cloud / Generative AI",
+        "description": "AI Engineer and Tech Lead with 4 years of experience building production conversational AI and voicebot systems on Google Cloud. Designed and deployed Vertex AI voicebot solutions handling 100,000+ calls per month, alongside Dialogflow-based conversational systems, LLM agents, Node.js APIs, data pipelines, and cloud infrastructure using Terraform, CI/CD, observability, and GDPR-aligned controls.",
         "locationLabel": "LOCATION:",
         "location": "Santander, Cantabria, Spain",
         "languagesLabel": "LANGUAGES:",
-        "languages": "English (Advanced Professional) / Spanish (Native)",
+        "languages": "Spanish - Native | English - C1",
         "informationLabel": "INFORMATION",
         "contactLabel": "CONTACT"
     },
@@ -49,23 +50,23 @@
         ]
     },
     "experience": {
-        "title": "Professional History",
+        "title": "Professional Experience",
         "timeline": "Timeline",
         "role": "Role & Organization",
         "location": "Location",
         "experiences": [
             {
-                "title": "Software Engineer | Cloud & Tech Lead",
+                "title": "Software Engineer & Tech Lead - Conversational AI and Cloud",
                 "company": "Idrus Soluciones e Innovación",
                 "date": "August 2023 - Present",
-                "description": "• Spearheaded the architecture and deployment of Vertex AI-powered virtual telephone agents for the Asturias Health Service (SESPA) within the Rovozia SaaS platform.  Automated 24/7 medical appointment management, successfully handling 100,000+ calls monthly and eliminating lost patient calls using advanced NLP.  <br/>• Developed and integrated Generative AI capabilities into the flagship SaaS, optimizing the core telephony infrastructure to deploy context-aware voicebots that automate complex administrative flows without human intervention.  <br/>• Engineered robust Node.js RESTful APIs and real-time data pipelines (BigQuery, Firebase) to support high-volume concurrent AI agents running across the ecosystem.  <br/>• Managed Infrastructure as Code (IaC) with Terraform and automated CI/CD pipelines via GitHub Actions and Cloud Build for seamless platform updates.  <br/>• Implemented comprehensive platform observability and monitoring dashboards utilizing Grafana and Looker Studio.  <br/>• Integrated the cloud AI SaaS with clients' on-premise legacy infrastructures, automating critical data synchronization and translating complex business requirements into scalable technical deliverables.  <br/>• Ensured 99% SLA auditability and strict compliance with data protection standards across the SaaS platform.",
+                "description": "• Architected and deployed Vertex AI voicebots for the Asturias Health Service (SESPA), automating 24/7 appointment management and handling 100,000+ calls per month.<br/>• Deployed production outbound voice agents for Spanish occupational health insurers (Mutuas), orchestrating up to 160,000 calls per month and routing contacted patients into in-person or nursing appointments. Achieved patient contact rates of up to 70%, accelerating internal sick-leave case management.<br/>• Built context-aware Generative AI and LLM agents for complex administrative flows within the Rovozia SaaS platform.<br/>• Engineered Node.js REST APIs and real-time BigQuery and Firebase data pipelines for high-volume concurrent AI agents.<br/>• Managed Google Cloud infrastructure with Terraform and automated CI/CD through GitHub Actions and Cloud Build.<br/>• Delivered Grafana and Looker Studio observability, legacy-system integrations, 99% service availability, and GDPR-aligned data protection controls.",
                 "location": "Santander, Spain"
             },
             {
                 "title": "Freelance Cloud & Software Engineer (Part-time Consultant)",
                 "company": "<a href='https://www.linkedin.com/company/lendit-sl'>Lendit SL</a>",
                 "date": "October 2024 - February 2025",
-                "description": "• Designed and deployed a highly scalable GCP architecture from scratch, leveraging serverless pay-as-you-go solutions (Cloud Run, Cloud Storage, MongoDB Atlas) to optimize infrastructure costs to near zero.<br/>• Managed the end-to-end deployment and integration of their React Native mobile MVP, ensuring seamless synchronization between the mobile frontend and the cloud backend ecosystem to support a high-performance user experience.",
+                "description": "• Designed and deployed a serverless Google Cloud architecture using Cloud Run, Cloud Storage, and MongoDB Atlas, reducing infrastructure costs to near zero.<br/>• Delivered the end-to-end deployment and backend integration of a React Native mobile MVP.",
                 "location": "Remote"
             },
             {
@@ -79,21 +80,21 @@
                 "title": "Co-lead Developer Intern",
                 "company": "FUNIBER",
                 "date": "September 2021 - May 2022",
-                "description": "• Co-led an Agile development team of 6 interns, managing sprint prioritization, task orchestration, and code reviews.<br/>• Modernized and optimized academic web modules for a large-scale LMS ecosystem using PHP, Mustache, and JavaScript.<br/>• Bridged the gap between engineering and business stakeholders to translate requirements into technical deliverables.",
+                "description": "• Co-led an Agile team of 6 interns, managing sprint priorities, task delivery, and code reviews.<br/>• Modernized LMS modules using PHP, Mustache, and JavaScript while translating stakeholder requirements into technical deliverables.",
                 "location": "Santander, Spain"
             },
             {
                 "title": "Web Developer Intern",
                 "company": "FUNIBER",
                 "date": "September 2019 - September 2021",
-                "description": "• Contributed technical expertise to the development of two major European educational technology initiatives: <a href='https://www.funiber.blog/formacion-profesorado/2021/06/23/debate-ha-llegado-el-aprendizaje-virtual-para-quedarse'>LOVEDISTANCE</a> and <a href='https://www.funiber.org/proyectos/idi/koulu-hacia-desarrollo-metodologia-uso-movil-aulas-primaria'>KOULU</a>.<br/>• Developed and maintained robust RESTful APIs to seamlessly integrate external educational services with the Moodle ecosystem.<br/>• Revamped internal web interfaces using HTML5, CSS, and JavaScript, significantly improving enterprise tool usability.",
+                "description": "• Contributed to the European EdTech initiatives <a href='https://www.funiber.blog/formacion-profesorado/2021/06/23/debate-ha-llegado-el-aprendizaje-virtual-para-quedarse'>LOVEDISTANCE</a> and <a href='https://www.funiber.org/proyectos/idi/koulu-hacia-desarrollo-metodologia-uso-movil-aulas-primaria'>KOULU</a>.<br/>• Built REST APIs for Moodle integrations and improved internal interfaces using HTML5, CSS, and JavaScript.",
                 "location": "Santander, Spain"
             }
         ]
     },
     "education": {
         "title": "Education & Certifications",
-        "academicTitle": "Academic Background",
+        "academicTitle": "Education",
         "certificationsTitle": "Certifications",
         "academic": [
             {
@@ -105,7 +106,7 @@
             },
             {
                 "almaMater": "Colegio Berchmans",
-                "degree": "Bachillerato",
+                "degree": "Bilingual High School Diploma",
                 "date": "2019",
                 "description": "",
                 "location": "Colombia"
@@ -129,6 +130,20 @@
             {
                 "almaMater": "LangChain",
                 "degree": "Introduction to LangGraph",
+                "date": "2025",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Centro Criptológico Nacional (CCN)",
+                "degree": "Cybercrisis Management (Curso de Gestión de Cibercrisis)",
+                "date": "2025",
+                "description": "",
+                "location": ""
+            },
+            {
+                "almaMater": "Centro Criptológico Nacional (CCN)",
+                "degree": "Data Traceability (Curso de Trazabilidad del Dato)",
                 "date": "2025",
                 "description": "",
                 "location": ""
@@ -167,30 +182,42 @@
         "title": "Skills",
         "categories": [
             {
+                "name": "AI & Conversational AI",
+                "items": [
+                    "Generative AI",
+                    "Large Language Models",
+                    "Agentic AI",
+                    "LLM agents",
+                    "Vertex AI",
+                    "LangGraph",
+                    "Dialogflow CX",
+                    "Dialogflow ES",
+                    "Voicebots"
+                ]
+            },
+            {
+                "name": "Backend",
+                "items": [
+                    "Node.js",
+                    "Express.js",
+                    "REST APIs",
+                    "BigQuery",
+                    "Data Pipelines",
+                    "Firebase",
+                    "MongoDB",
+                    "MySQL",
+                    "MariaDB"
+                ]
+            },
+            {
                 "name": "Cloud & DevOps",
                 "items": [
-                    "Google Cloud (GCP)",
-                    "Terraform (IaC)",
-                    "GitHub Actions & Cloud Build",
-                    "Grafana & Observability"
-                ]
-            },
-            {
-                "name": "Backend & Data",
-                "items": [
-                    "Node.js & ExpressJS",
-                    "BigQuery & Data Pipelines",
-                    "Firebase & Firestore",
-                    "MongoDB, MySQL & MariaDB"
-                ]
-            },
-            {
-                "name": "AI & NLP",
-                "items": [
-                    "Generative AI & LLMs",
-                    "Vertex AI",
-                    "LangGraph (JS/TS SDK)",
-                    "Dialogflow (CX & ES)"
+                    "Google Cloud Platform",
+                    "Terraform",
+                    "GitHub Actions",
+                    "Cloud Build",
+                    "Grafana",
+                    "Observability"
                 ]
             },
             {
@@ -212,12 +239,14 @@
                 ]
             },
             {
-                "name": "Tools & Others",
+                "name": "AI-assisted Development & Tools",
                 "items": [
-                    "Git & Version Control",
-                    "Enterprise Modernization",
-                    "Looker Studio",
-                    "Moodle Ecosystem"
+                    "OpenAI Codex",
+                    "Hermes Agent",
+                    "AI coding agents",
+                    "Agentic development workflows",
+                    "Git",
+                    "Looker Studio"
                 ]
             }
         ]
@@ -245,6 +274,7 @@
         "linkedin": "https://linkedin.com/in/nicol%C3%A1s-calvache",
         "github": "https://github.com/NullTrisp",
         "email": "nicocalji@gmail.com",
+        "phone": "+34 654 548 515",
         "website": "https://nicolas-calvache.com/"
     }
 }
