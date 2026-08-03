@@ -12,7 +12,7 @@ export default function PDFGenerator({ dictionary }: { dictionary: Dictionary })
             fileName="cv_nicolas_calvache.pdf"
             className="group relative px-6 py-3 bg-primary hover:bg-primary-dark text-white text-sm font-mono font-bold tracking-wider uppercase transition-all retro-shadow active:translate-x-1 active:translate-y-1 active:shadow-none cursor-pointer flex items-center gap-2"
         >
-            {({ blob, url, loading, error }: any) =>
+            {({ loading }) =>
                 loading ? 'Loading Document...' : dictionary.profile.downloadCV
             }
         </PDFDownloadLink>
