@@ -35,11 +35,6 @@ export default function Projects({ dictionary }: ProjectsProps) {
 
                                 <div className="relative flex h-full min-h-48 items-center justify-center" aria-hidden="true">
                                     <ProjectIllustration href={project.href} className="absolute inset-0 h-full w-full" />
-
-                                    <div className="absolute right-5 top-5 flex items-center gap-2 font-mono text-[9px] uppercase tracking-widest text-green-400">
-                                        <span className="h-1.5 w-1.5 rounded-full bg-green-400 shadow-[0_0_8px_currentColor]"></span>
-                                        Online
-                                    </div>
                                 </div>
                             </div>
 
