@@ -36,8 +36,9 @@ const copy = {
     source: "Ver código fuente",
     privacyTitle: "Política de privacidad",
     privacyText: [
-      "TUS Santander MCP no requiere registro, cuenta de usuario, credenciales ni datos de pago. El servicio no solicita ni almacena datos personales proporcionados por el usuario.",
+      "TUS Santander MCP no requiere registro, cuenta de usuario, credenciales ni datos de pago. El servicio no almacena datos personales proporcionados por el usuario.",
       "Los términos de búsqueda, números de parada o línea y demás parámetros enviados a las herramientas se procesan únicamente para responder a cada solicitud y no se conservan en una base de datos. El servicio consulta por HTTPS la API de Datos Abiertos del Ayuntamiento de Santander y el feed GBFS oficial de TUeBICI/Nextbike.",
+      "Cuando ChatGPT proporciona una ubicación aproximada, el servicio puede procesar temporalmente sus coordenadas y datos asociados para responder a consultas sobre paradas, estaciones o puntos cercanos. Esta información no se almacena, no se utiliza para seguimiento y no debe considerarse una ubicación GPS precisa.",
       "No utilizamos cookies publicitarias, analítica de marketing ni vendemos datos. El proveedor de alojamiento puede procesar temporalmente datos técnicos habituales, como la dirección IP y metadatos de la solicitud, para operar, proteger y diagnosticar el servicio.",
       "Los sitios y fuentes de terceros enlazados aplican sus propias políticas. Para cualquier consulta sobre privacidad, utiliza el canal de soporte indicado en esta página.",
     ],
@@ -63,8 +64,9 @@ const copy = {
     source: "View source code",
     privacyTitle: "Privacy policy",
     privacyText: [
-      "TUS Santander MCP requires no registration, user account, credentials, or payment data. The service does not request or store personal data supplied by users.",
+      "TUS Santander MCP requires no registration, user account, credentials, or payment data. The service does not store personal data supplied by users.",
       "Search terms, stop or line numbers, and other tool parameters are processed only to answer each request and are not retained in a database. The service uses HTTPS to query Santander City Council's Open Data API and the official TUeBICI/Nextbike GBFS feed.",
+      "When ChatGPT provides an approximate location, the service may temporarily process its coordinates and related metadata to answer queries about nearby stops, stations, or points. This information is not stored, is not used for tracking, and should not be treated as precise GPS location.",
       "We do not use advertising cookies or marketing analytics, and we do not sell data. The hosting provider may temporarily process standard technical data, such as IP addresses and request metadata, to operate, secure, and diagnose the service.",
       "Linked third-party sites and data sources apply their own policies. For privacy questions, use the support channel listed on this page.",
     ],
