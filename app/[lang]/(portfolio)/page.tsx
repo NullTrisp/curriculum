@@ -1,10 +1,10 @@
-import Profile from "./_components/Profile";
-import Experience from "./_components/Experience";
-import Education from "./_components/Education";
-import Footer from "./_components/Footer";
-import { getDictionary, Locale } from "./dictionaries";
-import Skills from "./_components/Skills";
-import Projects from "./_components/Projects";
+import Profile from "../_components/Profile";
+import Experience from "../_components/Experience";
+import Education from "../_components/Education";
+import Footer from "../_components/Footer";
+import { getDictionary, Locale } from "../dictionaries";
+import Skills from "../_components/Skills";
+import Projects from "../_components/Projects";
 
 export default async function Home({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;

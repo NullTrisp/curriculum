@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import "../globals.css";
-import Navbar from "./_components/Navbar";
 import { getDictionary, Locale } from './dictionaries';
 
 const inter = Inter({
@@ -62,17 +61,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-import Decorations from "./_components/Decorations";
-
 export default async function RootLayout({
   children,
   params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<any>;
+  params: Promise<{ lang: string }>;
 }>) {
   const { lang } = await params;
-  const dictionary = await getDictionary(lang as Locale);
 
   return (
     <html lang={lang} className="scroll-smooth">
@@ -80,11 +76,7 @@ export default async function RootLayout({
         className={`${inter.variable} ${ibmPlexMono.variable} antialiased bg-mainframe-bg text-slate-300 min-h-screen selection:bg-primary selection:text-white overflow-x-hidden`}
       >
         <div className="fixed inset-0 bg-grid z-0 pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col min-h-screen max-w-7xl mx-auto border-x border-border-color bg-mainframe-bg/95 shadow-2xl">
-          <Navbar dictionary={dictionary} />
-          {children}
-        </div>
-        <Decorations />
+        <div className="relative z-10 min-h-screen">{children}</div>
       </body>
     </html>
   );
