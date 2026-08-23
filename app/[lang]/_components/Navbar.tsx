@@ -16,7 +16,7 @@ export default async function Navbar({ dictionary }: NavbarProps) {
             N
           </div>
           <div className="flex flex-col">
-            <div className="text-white font-bold tracking-tight text-sm uppercase">Dev_Portfolio_Sys</div>
+            <div className="text-white font-bold tracking-tight text-sm uppercase">Portfolio_Sys</div>
             <span className="text-[10px] font-mono text-text-muted tracking-widest">ENTERPRISE EDITION V2.4</span>
           </div>
         </div>
