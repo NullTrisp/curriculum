@@ -1,5 +1,6 @@
 import React from 'react';
 import { Dictionary } from '../dictionaries';
+import { ProjectIllustration } from './ProjectIllustrations';
 
 interface ProjectsProps {
     dictionary: Dictionary;
@@ -32,26 +33,8 @@ export default function Projects({ dictionary }: ProjectsProps) {
                                 <div className="absolute inset-0 bg-grid opacity-80"></div>
                                 <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-cyan-400/10"></div>
 
-                                <div className="relative flex h-full min-h-48 items-center justify-center p-8" aria-hidden="true">
-                                    <div className="relative h-28 w-16 rounded-[12px] border-2 border-slate-500 bg-panel-bg shadow-[0_0_30px_rgba(59,130,246,0.2)]">
-                                        <div className="absolute left-1/2 top-1.5 h-1 w-5 -translate-x-1/2 rounded-full bg-slate-600"></div>
-                                        <div className="absolute inset-x-2 top-5 space-y-2 font-mono text-[6px] text-cyan-300">
-                                            <div>&gt; ubuntu</div>
-                                            <div className="text-primary">ssh: ready</div>
-                                            <div className="text-green-400">tunnel: on</div>
-                                        </div>
-                                        <div className="absolute bottom-2 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full border border-slate-600"></div>
-                                    </div>
-
-                                    <svg className="absolute left-[calc(50%+24px)] top-1/2 h-16 w-20 -translate-y-1/2 text-primary" viewBox="0 0 80 64" fill="none">
-                                        <path d="M4 32h19m34 0h19M23 32c0-9 7-16 17-16s17 7 17 16-7 16-17 16-17-7-17-16Z" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
-                                        <circle cx="40" cy="32" r="4" fill="currentColor" />
-                                    </svg>
-
-                                    <div className="absolute right-5 top-5 flex items-center gap-2 font-mono text-[9px] uppercase tracking-widest text-green-400">
-                                        <span className="h-1.5 w-1.5 rounded-full bg-green-400 shadow-[0_0_8px_currentColor]"></span>
-                                        Online
-                                    </div>
+                                <div className="relative flex h-full min-h-48 items-center justify-center" aria-hidden="true">
+                                    <ProjectIllustration href={project.href} className="absolute inset-0 h-full w-full" />
                                 </div>
                             </div>
 

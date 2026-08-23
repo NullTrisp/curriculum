@@ -255,6 +255,19 @@
                     "SSH",
                     "Cloudflare"
                 ]
+            },
+            {
+                "title": "TUS Santander MCP",
+                "description": "Un servidor MCP público y de solo lectura para consultar los datos oficiales de movilidad de autobuses TUS y TUeBICI mediante asistentes de IA.",
+                "href": "/tus-mcp",
+                "category": "Servidor MCP",
+                "date": "Agosto de 2026",
+                "tags": [
+                    "TypeScript",
+                    "MCP",
+                    "Datos abiertos",
+                    "Santander"
+                ]
             }
         ]
     },
