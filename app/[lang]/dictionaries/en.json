@@ -280,6 +280,19 @@
                     "Open Data",
                     "Santander"
                 ]
+            },
+            {
+                "title": "Readler",
+                "description": "An offline-first reader for Android, iOS, and the web that opens CBZ, EPUB, and PDF libraries from local storage, browser storage, or Google Drive, with private synchronization of reading progress and bookmarks.",
+                "href": "https://github.com/NullTrisp/readler",
+                "category": "Cross-platform reader",
+                "date": "",
+                "tags": [
+                    "Expo",
+                    "CBZ / EPUB / PDF",
+                    "Google Drive",
+                    "TypeScript"
+                ]
             }
         ]
     },
