@@ -11,8 +11,8 @@
         "yearsActiveLabel": "AÑOS DE EXPERIENCIA:",
         "yearsActive": "04+",
         "coreStack": "STACK PRINCIPAL:",
-        "coreStackTechs": "TypeScript / React / Next.js / Node.js / Google Cloud / IA Generativa",
-        "description": "Ingeniero de IA y Tech Lead con 4 años de experiencia desarrollando sistemas de IA conversacional y voicebots en producción sobre Google Cloud. He diseñado y desplegado soluciones de voicebots con Vertex AI que gestionan más de 100.000 llamadas al mes, junto con sistemas conversacionales basados en Dialogflow, agentes LLM, APIs Node.js, pipelines de datos e infraestructura cloud con Terraform, CI/CD, observabilidad y controles alineados con el RGPD.",
+        "coreStackTechs": "Python / TypeScript / React / Next.js / Node.js / Google Cloud / IA Generativa",
+        "description": "Ingeniero de IA y Tech Lead con 4 años de experiencia desarrollando sistemas de IA conversacional y voicebots en producción sobre Google Cloud. Competencia práctica en Python para agentes de IA, desarrollo backend, automatización y procesamiento de datos, con experiencia práctica usando LangGraph y Google ADK. He diseñado y desplegado soluciones de voicebots con Vertex AI que gestionan más de 100.000 llamadas al mes, junto con sistemas conversacionales basados en Dialogflow, agentes LLM, APIs Node.js, pipelines de datos e infraestructura cloud con Terraform, CI/CD, observabilidad y controles alineados con el RGPD.",
         "locationLabel": "UBICACIÓN:",
         "location": "Santander, Cantabria, España",
         "languagesLabel": "IDIOMAS:",
@@ -182,30 +182,44 @@
         "title": "Habilidades",
         "categories": [
             {
+                "name": "IA e IA Conversacional",
+                "items": [
+                    "IA Generativa",
+                    "Modelos de Lenguaje Grandes",
+                    "IA Agéntica",
+                    "Agentes LLM",
+                    "Vertex AI",
+                    "LangGraph",
+                    "Google ADK",
+                    "Dialogflow CX",
+                    "Dialogflow ES",
+                    "Voicebots"
+                ]
+            },
+            {
+                "name": "Backend",
+                "items": [
+                    "Node.js",
+                    "Python",
+                    "Express.js",
+                    "APIs REST",
+                    "BigQuery",
+                    "Pipelines de Datos",
+                    "Firebase",
+                    "MongoDB",
+                    "MySQL",
+                    "MariaDB"
+                ]
+            },
+            {
                 "name": "Cloud y DevOps",
                 "items": [
-                    "Google Cloud (GCP)",
-                    "Terraform (IaC)",
-                    "GitHub Actions & Cloud Build",
-                    "Grafana y Observabilidad"
-                ]
-            },
-            {
-                "name": "Backend y Datos",
-                "items": [
-                    "Node.js & ExpressJS",
-                    "BigQuery y Pipelines de Datos",
-                    "Firebase & Firestore",
-                    "MongoDB, MySQL & MariaDB"
-                ]
-            },
-            {
-                "name": "IA y NLP",
-                "items": [
-                    "IA Generativa y LLMs",
-                    "Vertex AI",
-                    "LangGraph (JS/TS SDK)",
-                    "Dialogflow (CX & ES)"
+                    "Google Cloud Platform",
+                    "Terraform",
+                    "GitHub Actions",
+                    "Cloud Build",
+                    "Grafana",
+                    "Observabilidad"
                 ]
             },
             {
@@ -232,7 +246,7 @@
                     "OpenAI Codex",
                     "Hermes Agent",
                     "Agentes de programación con IA",
-                    "Flujos de desarrollo agénticos",
+                    "Flujos de desarrollo agéntico",
                     "Git",
                     "Looker Studio"
                 ]

@@ -11,8 +11,8 @@
         "yearsActiveLabel": "YEARS ACTIVE:",
         "yearsActive": "04+",
         "coreStack": "CORE STACK:",
-        "coreStackTechs": "TypeScript / React / Next.js / Node.js / Google Cloud / Generative AI",
-        "description": "AI Engineer and Tech Lead with 4 years of experience building production conversational AI and voicebot systems on Google Cloud. Designed and deployed Vertex AI voicebot solutions handling 100,000+ calls per month, alongside Dialogflow-based conversational systems, LLM agents, Node.js APIs, data pipelines, and cloud infrastructure using Terraform, CI/CD, observability, and GDPR-aligned controls.",
+        "coreStackTechs": "Python / TypeScript / Node.js / React / Google Cloud / Generative AI",
+        "description": "AI Engineer and Tech Lead with 4 years of experience building production conversational AI and voicebot systems on Google Cloud. Working proficiency in Python for AI agents, backend development, automation, and data processing, with hands-on use of LangGraph and Google ADK. Designed and deployed Vertex AI voicebot solutions handling 100,000+ calls per month, alongside Dialogflow-based conversational systems, LLM agents, Node.js APIs, data pipelines, and cloud infrastructure using Terraform, CI/CD, observability, and GDPR-aligned controls.",
         "locationLabel": "LOCATION:",
         "location": "Santander, Cantabria, Spain",
         "languagesLabel": "LANGUAGES:",
@@ -190,6 +190,7 @@
                     "LLM agents",
                     "Vertex AI",
                     "LangGraph",
+                    "Google ADK",
                     "Dialogflow CX",
                     "Dialogflow ES",
                     "Voicebots"
@@ -199,6 +200,7 @@
                 "name": "Backend",
                 "items": [
                     "Node.js",
+                    "Python",
                     "Express.js",
                     "REST APIs",
                     "BigQuery",
