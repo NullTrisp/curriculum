@@ -1,0 +1,168 @@
+name: Cloud Run PR preview
+
+on:
+  pull_request_target:
+    types: [labeled, unlabeled, synchronize, reopened, closed, edited]
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: >-
+    cloud-run-preview-${{
+      (github.event.label.name == 'deploy-preview' ||
+        (!github.event.label && contains(github.event.pull_request.labels.*.name, 'deploy-preview') &&
+          (github.event.action != 'edited' || github.event.changes.base.ref.from))) &&
+      github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GH_REPO: ${{ github.repository }}
+  PR_NUMBER: ${{ github.event.pull_request.number }}
+
+jobs:
+  plan:
+    name: Check preview request
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.label.name == 'deploy-preview' ||
+        (!github.event.label && contains(github.event.pull_request.labels.*.name, 'deploy-preview') &&
+          (github.event.action != 'edited' || github.event.changes.base.ref.from)))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      sha: ${{ steps.state.outputs.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Read current PR state
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/cloud-run-preview.mjs plan
+
+  build:
+    name: Build preview image
+    needs: plan
+    if: needs.plan.outputs.sha != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      artifact: ${{ steps.image.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+      - name: Build and package the PR image
+        run: |
+          docker build --tag curriculum-preview:pr .
+          docker save curriculum-preview:pr | gzip -1 > "$RUNNER_TEMP/preview-image.tar.gz"
+      - name: Upload the preview image
+        id: image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: preview-image-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/preview-image.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+
+  reconcile:
+    name: Deploy or remove preview
+    needs: [plan, build]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.build.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: preview
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    env:
+      PREVIEW_PROJECT: curriculum-483921
+      PREVIEW_RUNTIME_ACCOUNT: ${{ vars.GCP_PREVIEW_RUNTIME_SERVICE_ACCOUNT }}
+      PREVIEW_REGION: europe-west1
+      PREVIEW_SERVICE: curriculum-pr-${{ github.event.pull_request.number }}
+      PREVIEW_SHA: ${{ needs.plan.outputs.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Recheck the label and commit after the build
+        id: action
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_ARTIFACT: ${{ needs.build.outputs.artifact }}
+        run: node .github/scripts/cloud-run-preview.mjs action
+      - name: Validate the preview service name
+        if: steps.action.outputs.next != 'skip'
+        run: |
+          if [[ ! "$PREVIEW_SERVICE" =~ ^curriculum-pr-[1-9][0-9]*$ ]]; then
+            echo '::error::Expected a preview service name in the form curriculum-pr-<number>.'
+            exit 1
+          fi
+      - name: Download the image from the build job
+        if: steps.action.outputs.next == 'deploy'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          path: ${{ runner.temp }}/preview
+      - name: Authenticate as the preview deployer
+        if: steps.action.outputs.next != 'skip'
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          project_id: ${{ env.PREVIEW_PROJECT }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+        if: steps.action.outputs.next != 'skip'
+      - name: Publish the image and deploy by digest
+        if: steps.action.outputs.next == 'deploy'
+        id: deploy
+        run: |
+          if [[ -z "$PREVIEW_RUNTIME_ACCOUNT" ]]; then
+            echo '::error::Configure GCP_PREVIEW_RUNTIME_SERVICE_ACCOUNT for previews.'
+            exit 1
+          fi
+          project_number=$(gcloud projects describe "$PREVIEW_PROJECT" --format='value(projectNumber)')
+          [[ "$project_number" =~ ^[0-9]+$ ]]
+          registry="$PREVIEW_REGION-docker.pkg.dev"
+          image="$registry/$PREVIEW_PROJECT/curriculum-previews/$PREVIEW_SERVICE"
+          authfile="$RUNNER_TEMP/preview/auth.json"
+          gcloud auth print-access-token | skopeo login --authfile "$authfile" \
+            --username oauth2accesstoken --password-stdin "$registry"
+          gzip -dc "$RUNNER_TEMP/preview/preview-image.tar.gz" > "$RUNNER_TEMP/preview/image.tar"
+          skopeo copy --dest-authfile "$authfile" --digestfile "$RUNNER_TEMP/preview/digest" \
+            "docker-archive:$RUNNER_TEMP/preview/image.tar" \
+            "docker://$image:$PREVIEW_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          digest=$(cat "$RUNNER_TEMP/preview/digest")
+          gcloud run deploy "$PREVIEW_SERVICE" --image "$image@$digest" \
+            --project "$PREVIEW_PROJECT" --region "$PREVIEW_REGION" \
+            --service-account "$PREVIEW_RUNTIME_ACCOUNT" --port 3000 --min 0 --max 2 \
+            --no-allow-unauthenticated --iap --quiet
+          gcloud run services add-iam-policy-binding "$PREVIEW_SERVICE" \
+            --project "$PREVIEW_PROJECT" --region "$PREVIEW_REGION" \
+            --member "serviceAccount:service-${project_number}@gcp-sa-iap.iam.gserviceaccount.com" \
+            --role roles/run.invoker --quiet
+          url=$(gcloud run services describe "$PREVIEW_SERVICE" --project "$PREVIEW_PROJECT" \
+            --region "$PREVIEW_REGION" --format='value(status.url)')
+          [[ "$url" == https://* ]]
+          printf 'url=%s\n' "$url" >> "$GITHUB_OUTPUT"
+      - name: Update the PR or remove the preview
+        if: steps.action.outputs.next != 'skip'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        run: node .github/scripts/cloud-run-preview.mjs finish
