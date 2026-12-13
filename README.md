@@ -105,13 +105,13 @@ The build job has read access to the repository. The deployment job uses scripts
 
 1. In `curriculum-483921`, enable the IAP API and create the Docker repository `curriculum-previews` in `europe-west1`.
 2. Create dedicated preview deployer and runtime service accounts in `curriculum-483921`. Grant the deployer `roles/artifactregistry.writer` on `curriculum-previews` and `roles/iam.serviceAccountUser` on the preview runtime account. The preview app runs with that runtime account.
-3. Before granting Cloud Run permissions, create the Resource Manager tag `curriculum-stage=production` and attach it to the `curriculum` Cloud Run service. On the project IAM page, grant the preview deployer `roles/run.admin` with the condition below. Use the numeric project number for `PROJECT_NUMBER`. This lets the deployer create and manage preview services while excluding production-tagged services from the grant. [Cloud Run resource tags](https://cloud.google.com/run/docs/configuring/tags) · [IAM tag conditions](https://cloud.google.com/iam/docs/tags-access-control)
+3. Before granting Cloud Run permissions, create the Resource Manager tag key `curriculum-stage`. Attach the value `production` to the `curriculum` Cloud Run service and `development` to `curriculum-dev`. On the project IAM page, grant the preview deployer `roles/run.admin` with the following condition, using the permanent ID of that tag key. This excludes both tagged services from the grant. [Cloud Run resource tags](https://cloud.google.com/run/docs/configuring/tags) · [IAM tag conditions](https://cloud.google.com/iam/docs/tags-access-control)
 
    ```text
-   !resource.matchTag('PROJECT_NUMBER/curriculum-stage', 'production')
+   !resource.hasTagKeyId('tagKeys/TAG_KEY_ID')
    ```
 
-   In Policy Troubleshooter, check that the preview deployer lacks `run.services.update`, `run.services.delete`, and `run.services.setIamPolicy` on `curriculum`. [Policy Troubleshooter](https://cloud.google.com/policy-intelligence/docs/troubleshoot-access)
+   In Policy Troubleshooter, check that the preview deployer lacks `run.services.update`, `run.services.delete`, and `run.services.setIamPolicy` on both existing services. [Policy Troubleshooter](https://cloud.google.com/policy-intelligence/docs/troubleshoot-access)
 
 4. Configure IAP and its OAuth client for the reviewers' account types. Provision the project's IAP service agent and grant the reviewers `roles/iap.httpsResourceAccessor` in the project. The workflow grants the IAP agent `roles/run.invoker` on each preview service. [IAP and OAuth setup](https://cloud.google.com/run/docs/securing/identity-aware-proxy-cloud-run)
 5. Create a second Workload Identity pool for previews in `curriculum-483921` and add a GitHub OIDC provider. Use the production attribute mappings and grant `roles/iam.workloadIdentityUser` on the preview deployment account to `principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PREVIEW_POOL_ID/attribute.repository_id/1131864390`. Apply the following condition to the provider.
