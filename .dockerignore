@@ -1,0 +1,6 @@
+.git
+.codegraph
+.next
+node_modules
+.env*
+gha-creds-*.json

@@ -1,0 +1,142 @@
+name: Release to Cloud Run
+
+on:
+  workflow_call:
+    secrets:
+      RELEASE_PLEASE_APP_PRIVATE_KEY:
+        required: true
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: release-cloud-run-production
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Prepare release with Release Please
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.draft.outputs.tag }}
+      sha: ${{ steps.draft.outputs.sha }}
+    steps:
+      - name: Generate the release app token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_PLEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+      - name: Update the release PR or create a release draft
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          target-branch: master
+      - name: Select the release draft for this commit
+        id: draft
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version_at() {
+            gh api "repos/$GH_REPO/contents/.release-please-manifest.json?ref=$1" --jq .content \
+              | base64 --decode | jq -er '."."'
+          }
+          version=$(version_at "$GITHUB_SHA")
+          master_version=$(version_at master)
+          if [[ "$version" != "$master_version" ]]; then
+            echo 'A newer release version is already on master.'
+            exit 0
+          fi
+
+          tag="v$version"
+          # Include drafts so a successful rerun can finish an interrupted deployment.
+          draft_tag=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" \
+            | jq -r --arg tag "$tag" '.[] | select(.draft and .tag_name == $tag) | .tag_name')
+          if [[ "$draft_tag" != "$tag" ]]; then
+            exit 0
+          fi
+
+          sha=$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)
+          status=$(gh api "repos/$GH_REPO/compare/$sha...$GITHUB_SHA" --jq .status)
+          if [[ "$status" == identical || "$status" == ahead ]]; then
+            printf 'tag=%s\nsha=%s\n' "$tag" "$sha" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    name: Deploy to Cloud Run
+    needs: release
+    if: needs.release.outputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT_ID: curriculum-483921
+      REGION: europe-west1
+      SERVICE: curriculum
+      REGISTRY: europe-west1-docker.pkg.dev
+      RELEASE_TAG: ${{ needs.release.outputs.tag }}
+    steps:
+      - name: Confirm the release is current on master
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=$(gh api "repos/$GH_REPO/contents/.release-please-manifest.json?ref=master" --jq .content \
+            | base64 --decode | jq -er '."."')
+          if [[ "v$version" != "$RELEASE_TAG" ]]; then
+            echo '::error::A newer release version is already on master.'
+            exit 1
+          fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.release.outputs.sha }}
+          persist-credentials: false
+      - name: Build the release image
+        run: |
+          image="$REGISTRY/$PROJECT_ID/curriculum/curriculum:$RELEASE_TAG-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker build --tag "$image" .
+          printf 'RELEASE_IMAGE=%s\n' "$image" >> "$GITHUB_ENV"
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - name: Push to Artifact Registry and deploy by digest
+        run: |
+          gcloud auth configure-docker "$REGISTRY" --quiet
+          docker push "$RELEASE_IMAGE"
+          digest=$(docker image inspect --format '{{ index .RepoDigests 0 }}' "$RELEASE_IMAGE")
+          gcloud run deploy "$SERVICE" --image "$digest" --project "$PROJECT_ID" --region "$REGION" --quiet
+
+  publish:
+    name: Publish the GitHub release
+    needs: [release, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.release.outputs.tag }}
+          RELEASE_SHA: ${{ needs.release.outputs.sha }}
+        run: |
+          tagged_sha=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)
+          [[ "$tagged_sha" == "$RELEASE_SHA" ]]
+          gh release edit "$RELEASE_TAG" --draft=false --verify-tag
