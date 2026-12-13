@@ -29,30 +29,30 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## CI/CD en GitHub y Cloud Run
+## CI/CD on GitHub and Cloud Run
 
-GitHub Actions ejecuta lint, build, el Quality Gate de SonarQube Cloud y Trivy en `master` y en los PRs hacia `master`. Trivy bloquea vulnerabilidades nuevas de severidad alta o crítica en los PRs y cualquier vulnerabilidad alta o crítica en `master`. También bloquea los secretos detectados en ambos casos y repite el análisis de `master` una vez al día. Para ejecutar SonarQube Cloud en un PR procedente de un fork, un mantenedor debe revisar los cambios y abrir el PR desde una rama del repositorio.
+GitHub Actions runs lint, the production build, the SonarQube Cloud quality gate, and Trivy on pushes to `master` and pull requests targeting `master`. Trivy blocks new high or critical vulnerabilities in pull requests and all high or critical vulnerabilities on `master`. It also blocks detected secrets in both cases and scans `master` daily. To run SonarQube Cloud on changes from a fork, a maintainer must review the changes and open a pull request from a branch in this repository.
 
 ### GitHub
 
-1. Importa `NullTrisp/curriculum` en la organización de SonarQube Cloud. Comprueba que `master` sea la rama principal del proyecto y selecciona el análisis mediante CI en **Administration → Analysis Method**. [Configuración de GitHub en SonarQube Cloud](https://docs.sonarsource.com/sonarqube-cloud/getting-started/github)
-2. Crea una GitHub App para Release Please. Concédele **Contents**, **Issues** y **Pull requests** con permiso de lectura y escritura, e instálala en `curriculum`. [GitHub Apps en Actions](https://github.com/actions/create-github-app-token)
-3. En **Settings → Secrets and variables → Actions**, crea los secretos y variables del repositorio.
+1. Import `NullTrisp/curriculum` into your SonarQube Cloud organization. Set `master` as the project's main branch and select CI-based analysis under **Administration → Analysis Method**. [SonarQube Cloud setup for GitHub](https://docs.sonarsource.com/sonarqube-cloud/getting-started/github)
+2. Create a GitHub App for Release Please. Grant it read and write access to **Contents**, **Issues**, and **Pull requests**, then install it on `curriculum`. [GitHub Apps in Actions](https://github.com/actions/create-github-app-token)
+3. Add the repository secrets and variables under **Settings → Secrets and variables → Actions**.
 
-   | Tipo | Nombre | Valor |
+   | Type | Name | Value |
    | --- | --- | --- |
-   | Secreto | `SONAR_TOKEN` | Token de análisis de SonarQube Cloud |
-   | Secreto | `RELEASE_PLEASE_APP_PRIVATE_KEY` | Clave privada PEM de la GitHub App |
-   | Variable | `SONAR_ORGANIZATION` | Clave de la organización en SonarQube Cloud |
-   | Variable | `SONAR_PROJECT_KEY` | Clave del proyecto en SonarQube Cloud |
-   | Variable | `RELEASE_PLEASE_APP_CLIENT_ID` | Client ID de la GitHub App |
+   | Secret | `SONAR_TOKEN` | SonarQube Cloud analysis token |
+   | Secret | `RELEASE_PLEASE_APP_PRIVATE_KEY` | GitHub App private key in PEM format |
+   | Variable | `SONAR_ORGANIZATION` | SonarQube Cloud organization key |
+   | Variable | `SONAR_PROJECT_KEY` | SonarQube Cloud project key |
+   | Variable | `RELEASE_PLEASE_APP_CLIENT_ID` | GitHub App client ID |
 
-4. En **Settings → Environments**, crea `production`, limita los despliegues a la rama `master` y guarda `GCP_WORKLOAD_IDENTITY_PROVIDER` y `GCP_DEPLOY_SERVICE_ACCOUNT` como variables del entorno. Usa el nombre completo del proveedor y el correo de la cuenta de servicio.
-5. Después del primer PR con el check en verde, activa un ruleset para `master` en **Settings → Rules → Rulesets**. Exige PR, bloquea el force push y el borrado, y exige el status check **PR merge gate** de GitHub Actions con la rama actualizada antes de hacer merge. Si eres el único mantenedor, deja las aprobaciones obligatorias en cero. GitHub requiere un plan compatible con rulesets en repositorios privados. [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)
+4. Under **Settings → Environments**, create `production`, restrict deployments to `master`, and add `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_DEPLOY_SERVICE_ACCOUNT` as environment variables. Use the full provider resource name and the service account email address.
+5. Once **PR merge gate** passes on a pull request, enable a ruleset for `master` under **Settings → Rules → Rulesets**. Require a pull request, block force pushes and branch deletion, and require the **PR merge gate** check with the branch up to date before merging. Set required approvals to zero if you are the sole maintainer. Private repositories need a GitHub plan that supports rulesets. [GitHub rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)
 
 ### Google Cloud
 
-El despliegue usa Workload Identity Federation en `curriculum-483921`. Configura un proveedor OIDC para `https://token.actions.githubusercontent.com` con los mapeos `google.subject=assertion.sub` y `attribute.repository_id=assertion.repository_id`. Aplica esta condición al proveedor.
+Production deployments use Workload Identity Federation in `curriculum-483921`. Configure an OIDC provider for `https://token.actions.githubusercontent.com` with the mappings `google.subject=assertion.sub` and `attribute.repository_id=assertion.repository_id`. Apply the following condition to the provider.
 
 ```text
 assertion.repository_id == '1131864390' &&
@@ -61,34 +61,34 @@ assertion.event_name == 'push' &&
 assertion.workflow_ref == 'NullTrisp/curriculum/.github/workflows/ci.yml@refs/heads/master'
 ```
 
-Concede `roles/iam.workloadIdentityUser` en la cuenta de despliegue al principal `principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/attribute.repository_id/1131864390`. La cuenta necesita `roles/artifactregistry.writer` sobre el repositorio `curriculum` de Artifact Registry, `roles/run.developer` sobre el servicio de Cloud Run `curriculum` en `europe-west1` y `roles/iam.serviceAccountUser` sobre la cuenta de ejecución de ese servicio. [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines) · [Permisos de Cloud Run](https://cloud.google.com/run/docs/reference/iam/roles)
+Grant `roles/iam.workloadIdentityUser` on the deployment service account to `principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/attribute.repository_id/1131864390`. Grant the deployment account `roles/artifactregistry.writer` on the `curriculum` Artifact Registry repository, `roles/run.developer` on the `curriculum` Cloud Run service in `europe-west1`, and `roles/iam.serviceAccountUser` on the service's runtime account. [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines) · [Cloud Run permissions](https://cloud.google.com/run/docs/reference/iam/roles)
 
-Si existe un trigger de Cloud Build que despliega al hacer push, desactívalo antes de habilitar los releases para evitar despliegues paralelos al mismo servicio.
+If a Cloud Build trigger deploys on push, disable it before enabling releases to avoid competing deployments to the same service.
 
-### Publicación
+### Releases
 
-Usa Conventional Commits, por ejemplo `feat: ...` o `fix: ...` en el título si haces squash merge. Tras pasar el CI de `master`, Release Please abre o actualiza su PR. Al fusionarlo, el workflow construye la imagen desde el commit etiquetado, la sube a Artifact Registry y despliega por digest. GitHub publica el release cuando Cloud Run confirma el despliegue. Si falla el despliegue, el release queda en borrador y puedes reintentar el run de `master`. [Release Please](https://github.com/googleapis/release-please-action)
+Use Conventional Commits. If you squash merge, use a prefix such as `feat: ...` or `fix: ...` in the pull request title. When CI passes on `master`, Release Please opens or updates its pull request. Merging it builds an image from the tagged commit, pushes it to Artifact Registry, and deploys it by digest. GitHub publishes the release once Cloud Run confirms the deployment. If deployment fails, the release stays in draft and you can rerun the workflow on `master`. [Release Please](https://github.com/googleapis/release-please-action)
 
-### Preview de PR en Cloud Run
+### Pull request previews on Cloud Run
 
-Crea la etiqueta `deploy-preview` en GitHub. Se aplicará a PRs abiertos hacia `master` desde ramas de `curriculum`.
+Create the `deploy-preview` label in GitHub. Use it on open pull requests targeting `master` from branches in `curriculum`.
 
-| Acción en el PR | Resultado |
+| Pull request action | Result |
 | --- | --- |
-| Añadir `deploy-preview` | Construir una imagen desde el último commit del PR y desplegarla en el servicio `curriculum-pr-<número>`. Cuando Cloud Run confirme que está listo, publicar un comentario con el enlace y el SHA corto desplegado. |
-| Subir commits con la etiqueta activa | Actualizar el mismo servicio y editar el comentario con el commit que pasó a servirse. Si falla el build o el despliegue, GitHub Actions muestra el error. |
-| Quitar `deploy-preview`, cerrar o fusionar el PR | Eliminar el servicio. Una vez confirmada la eliminación, borrar el comentario de la preview. Si el servicio ya no existe, completar la retirada del comentario igualmente. |
+| Add `deploy-preview` | Build an image from the latest pull request commit and deploy it to `curriculum-pr-<number>`. Once Cloud Run reports the service ready, post a comment with the link and short commit SHA. |
+| Push commits while the label is active | Update the same service and edit the comment with the commit now serving traffic. GitHub Actions reports any build or deployment failure. |
+| Remove `deploy-preview`, close, or merge the pull request | Delete the service. Remove the preview comment once service deletion succeeds or Cloud Run confirms the service is already absent. |
 
-Cada PR tendrá un solo comentario del bot, identificado mediante un marcador interno. Las operaciones de un mismo PR se ejecutarán en serie. Antes de desplegar y antes de publicar el comentario, el workflow volverá a consultar la etiqueta, el estado del PR y su último commit. Si la etiqueta se retiró o el PR se cerró durante el despliegue, el workflow retirará también el servicio recién creado. [Eventos de GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) · [Comentarios de PR](https://docs.github.com/en/rest/issues/comments)
+Each pull request gets one bot comment, identified by a hidden marker. The workflow processes one operation at a time per pull request and checks the label, pull request status, and latest commit before deploying and again before posting the comment. If someone removes the label or closes the pull request during deployment, the workflow deletes the service. [GitHub Actions events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) · [Pull request comments](https://docs.github.com/en/rest/issues/comments)
 
-El job de build tiene acceso de lectura al repositorio. El job de despliegue lee los scripts de `master`, publica la imagen en Artifact Registry y gestiona el servicio y el comentario. Los servicios usan Identity-Aware Proxy (IAP) para que los revisores puedan abrir los enlaces con su cuenta de Google. [Gestión de servicios de Cloud Run](https://cloud.google.com/run/docs/managing/services) · [IAP para Cloud Run](https://cloud.google.com/run/docs/securing/identity-aware-proxy-cloud-run)
+The build job has read access to the repository. The deployment job uses scripts from `master`, publishes the image to Artifact Registry, and manages the service and comment. Preview services use Identity-Aware Proxy (IAP) so authorized reviewers can open the links with their Google accounts. [Manage Cloud Run services](https://cloud.google.com/run/docs/managing/services) · [IAP for Cloud Run](https://cloud.google.com/run/docs/securing/identity-aware-proxy-cloud-run)
 
-#### Configuración inicial de las previews
+#### Preview setup
 
-1. Crea un proyecto de Google Cloud separado para las previews. Habilita Cloud Run, Artifact Registry, IAP, IAM Credentials y Security Token Service. Crea un repositorio Docker llamado `curriculum-previews` en `europe-west1`.
-2. Crea una cuenta de despliegue con `roles/run.admin` en el proyecto de previews, `roles/artifactregistry.writer` sobre el repositorio Docker y `roles/iam.serviceAccountUser` sobre una cuenta de ejecución dedicada. La cuenta de ejecución no necesita acceso a recursos de producción.
-3. Configura IAP y el cliente OAuth del proyecto según el tipo de cuentas de los revisores. Concede `roles/iap.httpsResourceAccessor` a los revisores en el proyecto de previews y `roles/run.invoker` al agente de servicio de IAP en ese proyecto. [Configuración de IAP y OAuth](https://cloud.google.com/run/docs/securing/identity-aware-proxy-cloud-run)
-4. Crea un proveedor OIDC de Workload Identity Federation para GitHub en el proyecto de previews. Usa los mismos mapeos que en producción y concede `roles/iam.workloadIdentityUser` en la cuenta de despliegue al principal del repositorio `1131864390`, usando el número de proyecto y el ID del pool de previews. Aplica al proveedor esta condición.
+1. Create a separate Google Cloud project for previews. Enable Cloud Run, Artifact Registry, IAP, IAM Credentials, and Security Token Service. Create a Docker repository named `curriculum-previews` in `europe-west1`.
+2. Create a deployment service account with `roles/run.admin` in the preview project, `roles/artifactregistry.writer` on the Docker repository, and `roles/iam.serviceAccountUser` on a dedicated runtime service account. Keep the runtime account scoped to the preview project.
+3. Configure IAP and the project's OAuth client for the reviewers' account types. Grant reviewers `roles/iap.httpsResourceAccessor` in the preview project and grant the IAP service agent `roles/run.invoker` in that project. [IAP and OAuth setup](https://cloud.google.com/run/docs/securing/identity-aware-proxy-cloud-run)
+4. Create an OIDC Workload Identity Federation provider for GitHub in the preview project. Use the production attribute mappings and grant `roles/iam.workloadIdentityUser` on the deployment account to the principal for repository `1131864390`, using the preview project number and pool ID. Apply the following condition to the provider.
 
    ```text
    assertion.repository_id == '1131864390' &&
@@ -98,13 +98,13 @@ El job de build tiene acceso de lectura al repositorio. El job de despliegue lee
    assertion.workflow_ref == 'NullTrisp/curriculum/.github/workflows/preview-cloud-run.yml@refs/heads/master'
    ```
 
-5. Crea el entorno `preview` en GitHub y limita sus despliegues a `master`. Guarda las siguientes variables en ese entorno.
+5. Create the `preview` environment in GitHub, restrict deployments to `master`, and add the following environment variables.
 
-   | Variable | Valor |
+   | Variable | Value |
    | --- | --- |
-   | `GCP_PREVIEW_PROJECT_ID` | ID del proyecto de previews |
-   | `GCP_PREVIEW_RUNTIME_SERVICE_ACCOUNT` | Correo de la cuenta de ejecución de los servicios |
-   | `GCP_WORKLOAD_IDENTITY_PROVIDER` | Nombre completo del proveedor OIDC de previews |
-   | `GCP_DEPLOY_SERVICE_ACCOUNT` | Correo de la cuenta de despliegue de previews |
+   | `GCP_PREVIEW_PROJECT_ID` | Preview project ID |
+   | `GCP_PREVIEW_RUNTIME_SERVICE_ACCOUNT` | Preview runtime service account email address |
+   | `GCP_WORKLOAD_IDENTITY_PROVIDER` | Full resource name of the preview OIDC provider |
+   | `GCP_DEPLOY_SERVICE_ACCOUNT` | Preview deployment service account email address |
 
-El workflow estará disponible después de integrar estos cambios en `master`. Para probarlo, añade `deploy-preview` en un PR abierto y quítala al terminar.
+The workflow becomes available once merged into `master`. To test it, add `deploy-preview` to an open pull request, verify the preview, and remove the label when finished.
