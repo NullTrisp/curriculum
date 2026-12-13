@@ -68,7 +68,9 @@ Blocking findings appear in GitHub Actions annotations with the affected file, a
 
 ### Google Cloud
 
-Production deployments use Workload Identity Federation in `curriculum-483921`. Configure an OIDC provider for `https://token.actions.githubusercontent.com` with the mappings `google.subject=assertion.sub` and `attribute.repository_id=assertion.repository_id`. Apply the following condition to the provider.
+Production and pull request previews run in `curriculum-483921` in `europe-west1`. Production uses the `curriculum` service and Artifact Registry repository. Previews use `curriculum-pr-<number>` services and the `curriculum-previews` repository.
+
+Create a production Workload Identity pool and configure an OIDC provider for `https://token.actions.githubusercontent.com` with the mappings `google.subject=assertion.sub` and `attribute.repository_id=assertion.repository_id`. Apply the following condition to the provider.
 
 ```text
 assertion.repository_id == '1131864390' &&
@@ -101,10 +103,18 @@ The build job has read access to the repository. The deployment job uses scripts
 
 #### Preview setup
 
-1. Create a separate Google Cloud project for previews. Enable Cloud Run, Artifact Registry, IAP, IAM Credentials, and Security Token Service. Create a Docker repository named `curriculum-previews` in `europe-west1`.
-2. Create a deployment service account with `roles/run.admin` in the preview project, `roles/artifactregistry.writer` on the Docker repository, and `roles/iam.serviceAccountUser` on a dedicated runtime service account. Keep the runtime account scoped to the preview project.
-3. Configure IAP and the project's OAuth client for the reviewers' account types. Grant reviewers `roles/iap.httpsResourceAccessor` in the preview project and grant the IAP service agent `roles/run.invoker` in that project. [IAP and OAuth setup](https://cloud.google.com/run/docs/securing/identity-aware-proxy-cloud-run)
-4. Create an OIDC Workload Identity Federation provider for GitHub in the preview project. Use the production attribute mappings and grant `roles/iam.workloadIdentityUser` on the deployment account to the principal for repository `1131864390`, using the preview project number and pool ID. Apply the following condition to the provider.
+1. In `curriculum-483921`, enable the IAP API and create the Docker repository `curriculum-previews` in `europe-west1`.
+2. Create dedicated preview deployer and runtime service accounts in `curriculum-483921`. Grant the deployer `roles/artifactregistry.writer` on `curriculum-previews` and `roles/iam.serviceAccountUser` on the preview runtime account. The preview app runs with that runtime account.
+3. Before granting Cloud Run permissions, create the Resource Manager tag `curriculum-stage=production` and attach it to the `curriculum` Cloud Run service. On the project IAM page, grant the preview deployer `roles/run.admin` with the condition below. Use the numeric project number for `PROJECT_NUMBER`. This lets the deployer create and manage preview services while excluding production-tagged services from the grant. [Cloud Run resource tags](https://cloud.google.com/run/docs/configuring/tags) · [IAM tag conditions](https://cloud.google.com/iam/docs/tags-access-control)
+
+   ```text
+   !resource.matchTag('PROJECT_NUMBER/curriculum-stage', 'production')
+   ```
+
+   In Policy Troubleshooter, check that the preview deployer lacks `run.services.update`, `run.services.delete`, and `run.services.setIamPolicy` on `curriculum`. [Policy Troubleshooter](https://cloud.google.com/policy-intelligence/docs/troubleshoot-access)
+
+4. Configure IAP and its OAuth client for the reviewers' account types. Provision the project's IAP service agent and grant the reviewers `roles/iap.httpsResourceAccessor` in the project. The workflow grants the IAP agent `roles/run.invoker` on each preview service. [IAP and OAuth setup](https://cloud.google.com/run/docs/securing/identity-aware-proxy-cloud-run)
+5. Create a second Workload Identity pool for previews in `curriculum-483921` and add a GitHub OIDC provider. Use the production attribute mappings and grant `roles/iam.workloadIdentityUser` on the preview deployment account to `principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PREVIEW_POOL_ID/attribute.repository_id/1131864390`. Apply the following condition to the provider.
 
    ```text
    assertion.repository_id == '1131864390' &&
@@ -114,11 +124,10 @@ The build job has read access to the repository. The deployment job uses scripts
    assertion.workflow_ref == 'NullTrisp/curriculum/.github/workflows/preview-cloud-run.yml@refs/heads/master'
    ```
 
-5. Create the `preview` environment in GitHub, restrict deployments to `master`, and add the following environment variables.
+6. Create the `preview` environment in GitHub, restrict deployments to `master`, and add the following environment variables.
 
    | Variable | Value |
    | --- | --- |
-   | `GCP_PREVIEW_PROJECT_ID` | Preview project ID |
    | `GCP_PREVIEW_RUNTIME_SERVICE_ACCOUNT` | Preview runtime service account email address |
    | `GCP_WORKLOAD_IDENTITY_PROVIDER` | Full resource name of the preview OIDC provider |
    | `GCP_DEPLOY_SERVICE_ACCOUNT` | Preview deployment service account email address |
