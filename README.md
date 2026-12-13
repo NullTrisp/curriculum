@@ -20,6 +20,17 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+### Git hooks
+
+Install dependencies and enable the versioned hooks once per clone.
+
+```bash
+npm ci
+git config --local core.hooksPath .githooks
+```
+
+The pre-commit hook checks staged changes for whitespace errors and conflict markers, then runs ESLint on staged JavaScript and TypeScript files. ESLint errors block the commit. Warnings are printed for review. The hook reads file contents from the Git index, so unstaged edits stay out of the check.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
