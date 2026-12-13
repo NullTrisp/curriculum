@@ -31,7 +31,12 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## CI/CD on GitHub and Cloud Run
 
-GitHub Actions runs lint, the production build, the SonarQube Cloud quality gate, and Trivy on pushes to `master` and pull requests targeting `master`. Trivy blocks new high or critical vulnerabilities in pull requests and all high or critical vulnerabilities on `master`. It also blocks detected secrets in both cases and scans `master` daily. To run SonarQube Cloud on changes from a fork, a maintainer must review the changes and open a pull request from a branch in this repository.
+GitHub Actions runs lint, the production build, the SonarQube Cloud quality gate, and Trivy on pushes to `master` and pull requests targeting `master`. To run SonarQube Cloud on changes from a fork, a maintainer must review the changes and open a pull request from a branch in this repository.
+
+- **Pull requests** run Trivy after SonarQube passes. Trivy compares the PR head and base commits with the same vulnerability database and blocks new high or critical vulnerabilities and any detected secret.
+- **Pushes to `master` and the daily scan** report vulnerabilities at every severity and retain the full vulnerability report as the `trivy-vulnerabilities` artifact. Trivy blocks any high or critical vulnerability or detected secret.
+
+Blocking findings appear in GitHub Actions annotations with the affected file, advisory or secret rule, and the installed and fixed versions when applicable. The run summary contains a findings table. Secret findings show the rule and location.
 
 ### GitHub
 
