@@ -37,40 +37,59 @@ jobs:
           permission-issues: write
           permission-pull-requests: write
       - name: Update the release PR or create a release draft
+        id: release-please
         uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           token: ${{ steps.app-token.outputs.token }}
           target-branch: master
-      - name: Select the release draft for this commit
+      - name: Verify the new release draft or resume its run
         id: draft
+        if: steps.release-please.outputs.release_created == 'true' || github.run_attempt > 1
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
+          RELEASE_CREATED: ${{ steps.release-please.outputs.release_created }}
+          RELEASE_TAG: ${{ steps.release-please.outputs.tag_name }}
+          RELEASE_SHA: ${{ steps.release-please.outputs.sha }}
         run: |
           version_at() {
             gh api "repos/$GH_REPO/contents/.release-please-manifest.json?ref=$1" --jq .content \
               | base64 --decode | jq -er '."."'
           }
-          version=$(version_at "$GITHUB_SHA")
-          master_version=$(version_at master)
-          if [[ "$version" != "$master_version" ]]; then
-            echo 'A newer release version is already on master.'
-            exit 0
+          if [[ "$RELEASE_CREATED" == true ]]; then
+            : "${RELEASE_TAG:?Release Please did not return a tag}"
+            : "${RELEASE_SHA:?Release Please did not return a commit}"
+          else
+            # A rerun may resume a draft tagged at this run's commit.
+            version=$(version_at "$GITHUB_SHA")
+            master_version=$(version_at master)
+            if [[ "$version" != "$master_version" ]]; then
+              echo 'A newer release version is already on master.'
+              exit 0
+            fi
+            RELEASE_TAG="v$version"
+            RELEASE_SHA="$GITHUB_SHA"
           fi
 
-          tag="v$version"
-          # Include drafts so a successful rerun can finish an interrupted deployment.
           draft_tag=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" \
-            | jq -r --arg tag "$tag" '.[] | select(.draft and .tag_name == $tag) | .tag_name')
-          if [[ "$draft_tag" != "$tag" ]]; then
+            | jq -r --arg tag "$RELEASE_TAG" '.[] | select(.draft and .tag_name == $tag) | .tag_name')
+          if [[ "$draft_tag" != "$RELEASE_TAG" ]]; then
+            if [[ "$RELEASE_CREATED" == true ]]; then
+              echo '::error::Release Please did not create the expected draft.'
+              exit 1
+            fi
             exit 0
           fi
 
-          sha=$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)
-          status=$(gh api "repos/$GH_REPO/compare/$sha...$GITHUB_SHA" --jq .status)
-          if [[ "$status" == identical || "$status" == ahead ]]; then
-            printf 'tag=%s\nsha=%s\n' "$tag" "$sha" >> "$GITHUB_OUTPUT"
+          tagged_sha=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)
+          if [[ "$tagged_sha" != "$RELEASE_SHA" ]]; then
+            if [[ "$RELEASE_CREATED" == true ]]; then
+              echo '::error::The release tag points to an unexpected commit.'
+              exit 1
+            fi
+            exit 0
           fi
+          printf 'tag=%s\nsha=%s\n' "$RELEASE_TAG" "$RELEASE_SHA" >> "$GITHUB_OUTPUT"
 
   deploy:
     name: Deploy to Cloud Run
